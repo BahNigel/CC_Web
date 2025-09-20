@@ -1,0 +1,227 @@
+/* =========================================
+   NeuraTech Landing — landing.css
+   - Beautiful, enterprise-grade finish
+   - Sticky footer (no JSX changes needed)
+   - Works alongside Tailwind utility classes
+   - Respects dark mode (class-based) & reduced motion
+========================================= */
+
+/* ---------- CSS Variables (Light / Dark) ---------- */
+:root {
+  --bg: #ffffff;
+  --fg: #0b0f1a;
+  --muted: #6b7280;
+  --surface: rgba(255,255,255,.72);
+  --surface-soft: rgba(255,255,255,.56);
+  --border: rgba(2,6,23,.08);
+  --ring: #60a5fa;
+  --grad-1: #6366f1; /* indigo-500 */
+  --grad-2: #06b6d4; /* sky-500-ish */
+  --grad-3: #22d3ee; /* cyan-400 */
+  --shadow-1: 0 12px 36px -14px rgba(2,6,23,.18);
+  --shadow-2: 0 18px 48px -16px rgba(2,6,23,.28);
+}
+.dark {
+  --bg: #050508;
+  --fg: #f3f4f6;
+  --muted: #a3a3a3;
+  --surface: rgba(17,17,17,.72);
+  --surface-soft: rgba(17,17,17,.56);
+  --border: rgba(255,255,255,.08);
+  --ring: #38bdf8;
+  --shadow-1: 0 14px 42px -14px rgba(2,6,23,.45);
+  --shadow-2: 0 22px 60px -20px rgba(2,6,23,.65);
+}
+
+/* ---------- Sticky Footer (page-wide but only on this route since file is imported here) ---------- */
+html, body, #root { height: 100%; }
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root > div:first-child { /* the outermost component wrapper */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+#main {
+  flex: 1 1 auto;       /* pushes Footer to the bottom when content is short */
+  isolation: isolate;   /* keep backdrop filters crisp */
+}
+
+/* ---------- Global polish ---------- */
+::selection { background: rgba(56,189,248,.28); }
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148,163,184,.5) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,.45);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,.65); }
+
+/* ---------- Premium Utility Classes (non-conflicting, additive) ---------- */
+.nt-text-gradient {
+  background: linear-gradient(135deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nt-glass {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-1);
+}
+
+.nt-glass-soft {
+  background: var(--surface-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-1);
+}
+
+.nt-hover-lift {
+  transform: translateY(0);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.nt-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+/* ---------- Buttons (enhance existing Tailwind buttons) ---------- */
+a[class*="bg-gradient-to-tr"],
+button[class*="bg-gradient-to-tr"] {
+  box-shadow: 0 10px 30px -12px rgba(14,165,233,.45);
+  transition: filter .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+a[class*="bg-gradient-to-tr"]:hover,
+button[class*="bg-gradient-to-tr"]:hover {
+  filter: brightness(1.08);
+}
+a[class*="bg-gradient-to-tr"]:active,
+button[class*="bg-gradient-to-tr"]:active {
+  transform: translateY(1px);
+}
+
+/* Outline buttons already present get a subtle tint on hover */
+a.border:hover, button.border:hover {
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+/* ---------- Cards, Logo Tiles, Stats (refine existing Tailwind blocks) ---------- */
+.rounded-2xl.border.backdrop-blur {
+  /* keep Tailwind styles, add neon-subtle edge */
+  position: relative;
+}
+.rounded-2xl.border.backdrop-blur::after {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(99,102,241,.25), rgba(14,165,233,.25), rgba(34,211,238,.25));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 1px; pointer-events: none;
+}
+
+section[aria-label="Trusted by"] .grid > div {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+section[aria-label="Trusted by"] .grid > div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-1);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+/* ---------- Code blocks ---------- */
+pre[class*="bg-neutral-950"] {
+  border-radius: 1.25rem !important;
+  box-shadow: 0 18px 48px -18px rgba(0,0,0,.55);
+}
+pre code {
+  font-feature-settings: "calt" 1, "liga" 1;
+  font-variant-ligatures: contextual common-ligatures;
+}
+
+/* Copy button micro-interaction */
+button:has(.lucide-copy) {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+button:has(.lucide-copy):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------- Aurora / Ambient background helpers ---------- */
+#main::before {
+  /* gentle aurora wash complementing your existing gradient blobs */
+  content: "";
+  position: absolute; inset: -10% -20% auto -20%;
+  height: 60%;
+  background:
+    radial-gradient(700px 320px at 70% 10%, rgba(99,102,241,.12), transparent 55%),
+    radial-gradient(780px 360px at 20% 30%, rgba(14,165,233,.12), transparent 60%),
+    radial-gradient(640px 300px at 90% 70%, rgba(34,211,238,.10), transparent 65%);
+  filter: blur(20px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+/* ---------- Testimonials stars alignment ---------- */
+.lucide-star {
+  opacity: .95;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.08));
+}
+
+/* ---------- Pricing tweaks ---------- */
+#pricing .ring-sky-400\/30 {
+  box-shadow:
+    0 0 0 1px rgba(56,189,248,.30) inset,
+    0 18px 48px -16px rgba(2,6,23,.28);
+}
+
+/* ---------- FAQ accordion motion polish ---------- */
+button:has(.lucide-chevron-down) {
+  transition: background .2s ease;
+}
+button:has(.lucide-chevron-down):hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+/* ---------- Animations (respect reduced motion) ---------- */
+@keyframes nt-float {
+  0%,100% { transform: translateY(0) }
+  50% { transform: translateY(-6px) }
+}
+.nt-float { animation: nt-float 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Mobile fine-tuning ---------- */
+@media (max-width: 640px) {
+  h1 { font-size: clamp(2rem, 6vw, 2.5rem); }
+  section[aria-label="Trusted by"] .grid { gap: .75rem; }
+  .rounded-2xl.border.backdrop-blur { border-radius: 1rem; }
+}

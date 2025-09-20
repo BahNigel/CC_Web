@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------
+   Root tokens (light / dark)
+----------------------------------------*/
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6b7280;
+  --surface: rgba(255,255,255,0.70);
+  --border: rgba(0,0,0,0.08);
+  --ring: #60a5fa;
+  --brand: #2f87ff;
+  --grad-1: #6366f1; /* indigo-500 */
+  --grad-2: #06b6d4; /* sky-500/teal-400 vibe */
+  --grad-3: #22d3ee; /* cyan-400 */
+  --shadow: 0 10px 30px -12px rgba(0,0,0,.25);
+}
+.dark {
+  --bg: #050508;
+  --fg: #fafafa;
+  --muted: #a3a3a3;
+  --surface: rgba(17,17,17,0.70);
+  --border: rgba(255,255,255,0.08);
+  --ring: #38bdf8;
+  --brand: #60a5fa;
+  --shadow: 0 16px 40px -18px rgba(2,6,23,.6);
+}
+
+/* ---------------------------------------
+   Base resets + typography polish
+----------------------------------------*/
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply antialiased bg-[var(--bg)] text-[var(--fg)];
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { @apply bg-cyan-500/30 dark:bg-cyan-400/30; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+
+  h1,h2,h3 { @apply tracking-tight; }
+  h1 { @apply font-extrabold; }
+  h2,h3 { @apply font-bold; }
+
+  /* Beautiful scrollbar (non-intrusive) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148,163,184,.5) transparent;
+  }
+  *::-webkit-scrollbar { height: 10px; width: 10px; }
+  *::-webkit-scrollbar-thumb { background: rgba(148,163,184,.45); border-radius: 9999px; }
+  *::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,.65); }
+}
+
+/* ---------------------------------------
+   Premium components (glass, buttons, cards)
+----------------------------------------*/
+@layer components {
+  /* Shell for sticky footer: wrap the whole page -> <div class="layout-shell"> */
+  .layout-shell { @apply min-h-screen flex flex-col; }
+  /* main -> <main class="grow"> to push footer bottom when content is short */
+  .grow { flex: 1 1 auto; }
+
+  .glass {
+    @apply border rounded-2xl backdrop-blur-xl shadow-card;
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .glass-soft {
+    @apply border rounded-xl backdrop-blur shadow-soft;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    border-color: var(--border);
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors duration-150 active:scale-[.99];
+  }
+  .btn-primary {
+    background-image: linear-gradient(135deg, var(--grad-1), var(--grad-2), var(--grad-3));
+    @apply text-white shadow-[0_10px_30px_-10px_rgba(14,165,233,.6)];
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-outline {
+    @apply border text-[var(--fg)];
+    border-color: color-mix(in srgb, var(--fg) 12%, transparent);
+  }
+  .btn-outline:hover {
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-1 text-xs font-medium;
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  }
+
+  .card {
+    @apply glass p-6;
+  }
+
+  .logo-tile {
+    @apply flex items-center justify-center rounded-xl border p-4;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    border-color: var(--border);
+  }
+
+  .stat {
+    @apply text-center glass p-6;
+  }
+
+  .kbd {
+    @apply inline-flex items-center rounded-md border px-2 py-1 text-[10px] font-semibold uppercase tracking-wider;
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+  }
+
+  .input {
+    @apply w-full rounded-xl border bg-transparent px-3 py-2 text-sm placeholder:text-neutral-400 focus-visible:ring-2;
+    border-color: var(--border);
+  }
+}
+
+/* ---------------------------------------
+   Utility sugar (brand text, hero aurora, code)
+----------------------------------------*/
+@layer utilities {
+  .text-brand-gradient {
+    background: linear-gradient(135deg, var(--grad-1), var(--grad-2), var(--grad-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-aurora {
+    background-image: theme("backgroundImage.brand-radial");
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-pulseGlow { animation: pulseGlow 4s ease-in-out infinite; }
+
+  .shadow-glow { box-shadow: var(--shadow), 0 0 30px rgba(14,165,233,.35); }
+
+  /* Pro code blocks */
+  .code-block {
+    @apply rounded-2xl border p-4 text-xs shadow-xl;
+    border-color: color-mix(in srgb, var(--fg) 14%, transparent);
+    background: color-mix(in srgb, #0a0a0a 92%, transparent);
+    color: #f4f4f5;
+  }
+  .code-block code { @apply font-mono; }
+
+  /* Section spacing rhythm */
+  .section { @apply py-20; }
+
+  /* Gentle hover lift */
+  .hover-lift {
+    transform: translateY(0);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -18px rgba(2,6,23,.35);
+  }
+}
+
+/* ---------------------------------------
+   Gradients + interactive accents
+----------------------------------------*/
+.gradient-ring {
+  position: relative;
+}
+.gradient-ring::after {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(99,102,241,.45), rgba(14,165,233,.45), rgba(34,211,238,.45));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 1px; pointer-events: none;
+}
+
+/* ---------------------------------------
+   Motion preferences respected
+----------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------------------------------------
+   Typography (prose) refinement
+----------------------------------------*/
+.prose-enterprise {
+  @apply prose prose-neutral dark:prose-invert max-w-none;
+}
+.prose-enterprise :where(code):not(:where(pre code)) {
+  @apply bg-neutral-800/80 text-neutral-100 px-1.5 py-0.5 rounded-md;
+}
+
+/* ---------------------------------------
+   Footer at bottom helper (if needed)
+----------------------------------------*/
+/* Wrap the app with .layout-shell, apply .grow to <main>, footer stays at bottom */

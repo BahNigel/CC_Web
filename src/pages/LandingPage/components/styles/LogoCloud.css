@@ -1,0 +1,26 @@
+.card-box {
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  color: #f8f9fa; /* make text readable */
+}
+
+.card-box:hover {
+  background-color: rgba(124, 58, 237, 0.2); /* purple tint on hover */
+  transform: translateY(-4px);
+  color: #012549; /* dark text on hover */
+}
+
+.card-box h5,
+.card-box p {
+  color: #f8f9fa !important; /* ensure text stays visible */
+}
+
+.card-box:hover p , .card-box:hover h5 {
+  color: #012549 !important; /* ensure text stays visible */
+}
+
+.card-box .text-muted {
+  color: #d1d5db !important; /* lighter muted text for contrast */
+}
+.card-box:hover .text-muted {
+  color: #012549 !important; /* lighter muted text for contrast */
+}

@@ -1,0 +1,202 @@
+/* ===========================
+   Features — Responsive & Polished
+   =========================== */
+
+.ftr-wrap {
+  --space: clamp(0.75rem, 1vw, 1rem);
+  --space-lg: clamp(1rem, 2vw, 1.5rem);
+  --radius: clamp(14px, 2vw, 18px);
+
+  --bg: #0a0b0f;
+  --panel: rgba(255,255,255,0.06);
+  --panel-2: rgba(255,255,255,0.035);
+  --stroke: rgba(255,255,255,0.12);
+
+  /* Theme tokens (text/muted can be overridden by .f--light/.f--dark) */
+  --text: #eceff3;
+  --muted: #9aa3b2;
+
+  --accent1: #7c3aed;
+  --accent2: #22d3ee;
+  --accent3: #14f195;
+  --shadow: 0 18px 50px rgba(0,0,0,0.45);
+
+  position: relative;
+  max-width: min(96rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  color: var(--text);
+  overflow: hidden;
+  isolation: isolate;
+}
+.ftr-bg {
+  position: absolute; inset: -20% -10% -10% -10%;
+  background:
+    radial-gradient(70rem 40rem at 15% 5%, rgba(124,58,237,0.18), transparent 55%),
+    radial-gradient(48rem 28rem at 85% 0%, rgba(34,211,238,0.15), transparent 60%),
+    radial-gradient(40rem 24rem at 50% 100%, rgba(20,241,149,0.10), transparent 65%);
+  filter: blur(28px);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.ftr-head { text-align: center; margin-bottom: var(--space-lg); position: relative; z-index: 2; }
+.ftr-title {
+  font-weight: 900; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.6rem);
+  background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ftr-subtitle { margin-top: .6rem; color: var(--muted); font-size: clamp(.9rem, .6rem + .8vw, 1.05rem); }
+
+/* Pills */
+.ftr-pills {
+  display: flex; gap: .5rem; justify-content: center;
+  margin-top: 1rem; flex-wrap: wrap;
+  overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+}
+.ftr-pills::-webkit-scrollbar { display: none; }
+.ftr-pill {
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);
+  padding: .5rem .9rem; border-radius: 999px; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  white-space: nowrap;
+  font-size: clamp(.85rem, .7rem + .5vw, .95rem);
+}
+.ftr-pill:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent2), white 25%); }
+.ftr-pill.is-active {
+  border-color: color-mix(in oklab, var(--accent1), white 35%);
+  background: linear-gradient(90deg, rgba(124,58,237,0.15), rgba(34,211,238,0.15));
+}
+
+/* Grid — auto-fit for any screen size */
+.ftr-grid {
+  display: grid; position: relative; z-index: 2;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 30vw, 360px), 1fr));
+  gap: clamp(.8rem, 2vw, 1.25rem);
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Card */
+.ftr-card {
+  --rx: 0deg; --ry: 0deg;
+  position: relative; border-radius: var(--radius);
+  padding: clamp(1rem, 2.2vw, 1.3rem);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--stroke); box-shadow: var(--shadow); overflow: hidden;
+  transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
+  animation: ftr-fadeIn .6s cubic-bezier(.2,.9,.25,1) both;
+  animation-delay: var(--delay, 0ms);
+  min-height: 100%;
+  display: grid; align-content: start; row-gap: clamp(.6rem, 1.2vw, .9rem);
+  color: var(--text); /* ensure card content follows theme */
+}
+.ftr-card:hover {
+  transform: translateY(-4px) perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow: 0 22px 60px rgba(0,0,0,0.5);
+}
+@keyframes ftr-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ftr-card__border {
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) padding-box,
+    conic-gradient(from 200deg at 50% 50%, var(--accent1), var(--accent2), var(--accent3), var(--accent1)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.7; filter: blur(0.4px); pointer-events: none;
+}
+.ftr-card__glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(380px 220px at 20% 0%, rgba(124,58,237,0.10), transparent 60%),
+              radial-gradient(320px 180px at 85% 10%, rgba(34,211,238,0.10), transparent 70%);
+  mix-blend-mode: screen; opacity: .9;
+}
+
+.ftr-card__top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.ftr-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--stroke);
+  padding: .25rem .5rem; border-radius: 999px; font-size: clamp(.7rem, .55rem + .4vw, .8rem);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);
+}
+.ftr-icon { display: inline-flex; }
+
+/* Icons follow theme color (white in dark, black in light) */
+.ftr-ic {
+  width: clamp(24px, 3.3vw, 30px); height: clamp(24px, 3.3vw, 30px);
+  stroke: currentColor; stroke-width: 1.6; fill: none;
+  color: var(--text); opacity: .95;
+}
+
+.ftr-card__title { font-weight: 800; letter-spacing: -0.01em; font-size: clamp(1rem, .8rem + 1vw, 1.15rem); }
+.ftr-card__blurb { color: var(--muted); font-size: clamp(.9rem, .75rem + .6vw, 1rem); }
+
+.ftr-list { margin: .2rem 0 .2rem; display: grid; gap: clamp(.35rem, .6vw, .5rem); }
+.ftr-li { display: grid; grid-template-columns: clamp(16px, 2.3vw, 18px) 1fr; gap: .5rem; align-items: start; }
+.ftr-li__ic {
+  width: clamp(16px, 2.3vw, 18px); height: clamp(16px, 2.3vw, 18px);
+  stroke: currentColor; stroke-width: 2.4; fill: none; opacity: .9; color: var(--text);
+}
+
+.ftr-card__footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
+.ftr-spacer { width: 1px; height: 1px; }
+
+/* Buttons */
+.ftr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 12px; border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text); text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.ftr-btn:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent2), white 35%); }
+.ftr-btn--mini { padding: .5rem .7rem; font-size: clamp(.82rem, .7rem + .4vw, .9rem); }
+
+.ftr-btn--primary {
+  padding: clamp(.7rem, 1.2vw, .85rem) clamp(1rem, 1.8vw, 1.1rem);
+  font-weight: 700; margin-right: .5rem;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent1), white 12%), color-mix(in oklab, var(--accent2), white 10%));
+  box-shadow: 0 12px 28px rgba(14,165,233,.18);
+  font-size: clamp(.9rem, .8rem + .5vw, 1rem);
+}
+.ftr-btn--ghost {
+  padding: clamp(.7rem, 1.2vw, .85rem) clamp(1rem, 1.8vw, 1.1rem);
+  font-weight: 700; background: transparent;
+  font-size: clamp(.9rem, .8rem + .5vw, 1rem);
+}
+
+/* CTA Footer */
+.ftr-cta { display: flex; justify-content: center; gap: .8rem; margin-top: clamp(1rem, 2vw, 1.35rem); flex-wrap: wrap; }
+
+/* Light mode defaults (system). Text is finalized by .f--light/.f--dark below. */
+@media (prefers-color-scheme: light) {
+  .ftr-wrap {
+    --panel: rgba(255,255,255,0.95);
+    --panel-2: rgba(255,255,255,0.88);
+    --stroke: rgba(0,0,0,0.08);
+    --text: #0b0b0c; /* will be overridden to pure #000 by .f--light */
+    --muted: #6b7280;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ftr-card { transition: none !important; animation: none !important; }
+}
+
+/* ----------------------------
+   Explicit Theme Overrides
+   (final authority for text/icon color)
+   ---------------------------- */
+/* Add one of these classes to the same element as .ftr-wrap */
+.ftr-wrap.f--light { --text: #000000; }
+.ftr-wrap.f--dark  { --text: #ffffff; }

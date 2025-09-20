@@ -1,0 +1,287 @@
+
+
+/* ---------- Heading refinement ---------- */
+/* ====== HERO UPGRADE (add to your styles page) ====== */
+
+/* ===== HERO BACKGROUND + CURVED, BOUNCING LINES ===== */
+
+/* Full-bleed background image with subtle zoom */
+.hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  transform: scale(2.05);
+  animation: heroBgZoom 12s ease-in-out infinite alternate;
+}
+
+/* Soft dark vignette for legibility */
+.hero-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(110% 90% at 50% 10%, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 100%),
+              linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.45));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Very subtle film grain */
+.hero-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.25'/></svg>");
+  background-size: cover;
+  mix-blend-mode: overlay;
+}
+
+/* Animated curved paths overlay */
+.hero-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(56,189,248,.35));
+}
+
+/* Short glowing segment that travels along each path */
+.blip {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 120 1200;  /* 120px visible, rest hidden => “short line” */
+  animation: blipRun 14s linear infinite alternate;
+  opacity: .9;
+}
+
+/* Stagger, varied speeds for “bouncing” feel */
+.blip-a { animation-duration: 13s; }
+.blip-b { animation-duration: 16s; animation-delay: 0.8s; }
+.blip-c { animation-duration: 15s; animation-delay: 1.4s; }
+.blip-d { animation-duration: 18s; animation-delay: 2.2s; }
+.blip-e { animation-duration: 17s; animation-delay: 3.0s; }
+.blip-f { animation-duration: 20s; animation-delay: 3.8s; }
+.blip-g { animation-duration: 19s; animation-delay: 4.6s; }
+.blip-h { animation-duration: 22s; animation-delay: 5.4s; }
+
+
+/* Animated headline gradient (keeps your glow tweak) */
+.hero-gradient {
+  background-image: conic-gradient(from 180deg at 50% 50%, #6366f1, #38bdf8, #22d3ee, #60a5fa, #6366f1);
+  background-size: 200% 200%;
+  animation: heroGradientShift 8s linear infinite;
+}
+h1, h2, h3 { letter-spacing: -0.02em; }
+h1 span.bg-clip-text.text-transparent {
+  filter: drop-shadow(0 10px 30px rgba(14,165,233,.22));
+}
+
+/* Keyframes */
+@keyframes heroBgZoom {
+  0%   { transform: scale(1.05) translate3d(0,0,0); }
+  100% { transform: scale(1.1) translate3d(1%, -1%, 0); }
+}
+@keyframes heroGradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+/* Moves the dash along the path; 'alternate' makes it reverse = bounce */
+@keyframes blipRun {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -1200; }
+}
+
+
+.card-custom {
+  display: block;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.card-custom:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25),
+              0 0 20px rgba(37, 117, 252, 0.4); /* subtle glow */
+}
+
+.card-custom:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* End of HERO UPGRADE */
+
+/* ----------- Section afther the HERO ----------- */
+
+/* ====== Section background & layout polish ====== */
+section[aria-label="Kingdom Impact"] {
+  position: relative;
+  isolation: isolate;
+}
+
+section[aria-label="Kingdom Impact"]::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.12), transparent 60%),
+    radial-gradient(1000px 500px at 110% 20%, rgba(56,189,248,.12), transparent 60%),
+    radial-gradient(800px 400px at 40% 120%, rgba(34,211,238,.10), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+  filter: saturate(120%);
+}
+
+/* Gentle grain for richness (very subtle) */
+section[aria-label="Kingdom Impact"]::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: .08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'> <filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter> <rect width='100%' height='100%' filter='url(%23n)' opacity='0.3'/></svg>");
+  background-size: 220px 220px;
+}
+
+/* ====== Card ======
+   Targets your inner card div (no extra class required) */
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div {
+  /* Glass look */
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.55));
+  border: 1px solid rgba(2,6,23,.08);
+  box-shadow:
+    0 2px 8px rgba(2,6,23,.05),
+    0 20px 40px -20px rgba(2,6,23,.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, background .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient “border” ring using mask trick */
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit;
+  padding: 1px; /* ring thickness */
+  background: linear-gradient(135deg, #60a5fa, #22d3ee, #38bdf8, #6366f1);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: .55;
+  transition: opacity .35s ease;
+}
+
+/* Soft light sweep highlight */
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div::after {
+  content: "";
+  position: absolute; inset: -40%;
+  background:
+    radial-gradient(40% 18% at 20% 0%, rgba(255,255,255,.55), transparent 40%),
+    radial-gradient(30% 14% at 80% 0%, rgba(255,255,255,.25), transparent 40%);
+  transform: translateY(20%) rotate(2deg);
+  transition: transform .6s ease, opacity .6s ease;
+  opacity: .35;
+}
+
+/* Hover interactions */
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 8px 18px rgba(2,6,23,.08),
+    0 30px 60px -24px rgba(2,6,23,.35);
+  border-color: rgba(99,102,241,.45);
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65));
+}
+
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div:hover::before {
+  opacity: .95;
+}
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div:hover::after {
+  transform: translateY(0) rotate(0deg);
+  opacity: .6;
+}
+
+/* ====== Content styles ====== */
+section[aria-label="Kingdom Impact"] .row svg {
+  width: 36px; height: 36px;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 6px 14px rgba(56,189,248,.25));
+  transition: transform .35s ease, filter .35s ease;
+}
+section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div:hover svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 10px 22px rgba(99,102,241,.35));
+}
+
+section[aria-label="Kingdom Impact"] h5 {
+  letter-spacing: .2px;
+  margin-bottom: .25rem !important;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+section[aria-label="Kingdom Impact"] p.small.text-muted {
+  color: #64748b !important; /* slate-500 */
+  margin-bottom: .5rem !important;
+}
+
+section[aria-label="Kingdom Impact"] p.small {
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* Divider accent under titles (auto) */
+section[aria-label="Kingdom Impact"] h5 + p.small.text-muted::before {
+  content: "";
+  display: block;
+  width: 36px; height: 2px;
+  margin: .25rem auto .5rem;
+  background: linear-gradient(90deg, #60a5fa, #22d3ee);
+  border-radius: 999px;
+  opacity: .8;
+}
+
+/* ====== Dark mode ====== */
+@media (prefers-color-scheme: dark) {
+  section[aria-label="Kingdom Impact"]::before {
+    filter: saturate(130%) brightness(.9);
+  }
+  section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div {
+    background: linear-gradient(180deg, rgba(17,24,39,.75), rgba(17,24,39,.6));
+    border-color: rgba(148,163,184,.15);
+    box-shadow:
+      0 2px 8px rgba(0,0,0,.25),
+      0 24px 48px -24px rgba(0,0,0,.6);
+  }
+  section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div::before {
+    background: linear-gradient(135deg, #7dd3fc, #60a5fa, #a78bfa);
+    opacity: .6;
+  }
+  section[aria-label="Kingdom Impact"] h5 {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  section[aria-label="Kingdom Impact"] p.small { color: #cbd5e1; }
+  section[aria-label="Kingdom Impact"] p.small.text-muted { color: #94a3b8 !important; }
+}
+
+/* ====== Reduced motion ====== */
+@media (prefers-reduced-motion: reduce) {
+  section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div,
+  section[aria-label="Kingdom Impact"] .row svg,
+  section[aria-label="Kingdom Impact"] .row > [class*="col-"] > div::after {
+    transition: none;
+  }
+}
+
+/* ====== Optional utility: backdrop blur (Bootstrap lacks this) ====== */
+.backdrop-blur { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+
+/* end of Section after the HERO */

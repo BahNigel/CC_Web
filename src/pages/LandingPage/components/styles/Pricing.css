@@ -1,0 +1,228 @@
+/* ===========================
+   Pricing — Elegant & Responsive
+   =========================== */
+
+.pr-wrap {
+  --space: clamp(0.75rem, 1vw, 1rem);
+  --space-lg: clamp(1rem, 2vw, 1.5rem);
+  --radius: clamp(14px, 2vw, 18px);
+
+  --bg: #0a0b0f;
+  --panel: rgba(255,255,255,0.06);
+  --panel-2: rgba(255,255,255,0.035);
+  --stroke: rgba(255,255,255,0.12);
+
+  /* Theme tokens (text/muted can be overridden by .p--light/.p--dark) */
+  --text: #eceff3;
+  --muted: #9aa3b2;
+
+  --accent1: #7c3aed;
+  --accent2: #22d3ee;
+  --accent3: #14f195;
+  --shadow: 0 18px 50px rgba(0,0,0,0.45);
+
+  position: relative;
+  max-width: min(96rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  color: var(--text);
+  overflow: hidden;
+  isolation: isolate;
+}
+.pr-bg {
+  position: absolute; inset: -20% -10% -10% -10%;
+  background:
+    radial-gradient(70rem 40rem at 15% 5%, rgba(124,58,237,0.18), transparent 55%),
+    radial-gradient(48rem 28rem at 85% 0%, rgba(34,211,238,0.15), transparent 60%),
+    radial-gradient(40rem 24rem at 50% 100%, rgba(20,241,149,0.10), transparent 65%);
+  filter: blur(28px);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.pr-head { text-align: center; margin-bottom: var(--space-lg); position: relative; z-index: 2; }
+.pr-title {
+  font-weight: 900; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.6rem);
+  background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pr-subtitle { margin-top: .6rem; color: var(--muted); font-size: clamp(.9rem, .6rem + .8vw, 1.05rem); }
+
+/* Billing controls */
+.pr-billing {
+  display: inline-flex; gap: .5rem; align-items: center;
+  margin-top: 1rem; background: transparent;
+}
+.pr-pill {
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);
+  padding: .5rem .9rem; border-radius: 999px; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  white-space: nowrap;
+  font-size: clamp(.85rem, .7rem + .5vw, .95rem);
+}
+.pr-pill:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent2), white 25%); }
+.pr-pill.is-active {
+  border-color: color-mix(in oklab, var(--accent1), white 35%);
+  background: linear-gradient(90deg, rgba(124,58,237,0.15), rgba(34,211,238,0.15));
+}
+
+.pr-switch {
+  position: relative; display: inline-flex; align-items: center;
+  gap: .5rem; padding: .25rem .5rem .25rem .25rem; cursor: pointer;
+  border: 1px solid var(--stroke); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+}
+.pr-switch__knob {
+  width: 30px; height: 30px; border-radius: 999px; display: inline-block;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent2), white 8%), rgba(255,255,255,0.05));
+  border: 1px solid var(--stroke);
+  transform: translateX(0); transition: transform .25s ease;
+  box-shadow: 0 8px 18px rgba(14,165,233,.18);
+}
+.pr-switch__knob.is-on { transform: translateX(42px); }
+.pr-switch__label { padding-right: .4rem; font-size: .9rem; color: var(--text); opacity: .85; }
+
+/* Grid */
+.pr-grid {
+  display: grid; position: relative; z-index: 2;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(260px, 32vw, 360px), 1fr));
+  gap: clamp(.8rem, 2vw, 1.25rem);
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Card */
+.pr-card {
+  --rx: 0deg; --ry: 0deg;
+  position: relative; border-radius: var(--radius);
+  padding: clamp(1rem, 2.2vw, 1.3rem);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--stroke); box-shadow: var(--shadow); overflow: hidden;
+  transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
+  animation: pr-fadeIn .6s cubic-bezier(.2,.9,.25,1) both;
+  animation-delay: var(--delay, 0ms);
+  min-height: 100%;
+  display: grid; align-content: start; row-gap: clamp(.6rem, 1.2vw, .9rem);
+  color: var(--text); /* ensure card content follows theme */
+}
+.pr-card:hover {
+  transform: translateY(-4px) perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow: 0 22px 60px rgba(0,0,0,0.5);
+}
+.pr-card.is-highlight { outline: 1px solid color-mix(in oklab, var(--accent2), white 30%); }
+
+@keyframes pr-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pr-card__border {
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) padding-box,
+    conic-gradient(from 200deg at 50% 50%, var(--accent1), var(--accent2), var(--accent3), var(--accent1)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.7; filter: blur(0.4px); pointer-events: none;
+}
+.pr-card__glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(380px 220px at 20% 0%, rgba(124,58,237,0.10), transparent 60%),
+              radial-gradient(320px 180px at 85% 10%, rgba(34,211,238,0.10), transparent 70%);
+  mix-blend-mode: screen; opacity: .9;
+}
+
+.pr-card__head { display: flex; align-items: start; justify-content: space-between; gap: .75rem; }
+.pr-card__titles { display: grid; gap: .25rem; }
+.pr-card__title { font-weight: 800; letter-spacing: -0.01em; font-size: clamp(1rem, .8rem + 1vw, 1.15rem); }
+.pr-card__blurb { color: var(--muted); font-size: clamp(.9rem, .75rem + .6vw, 1rem); }
+.pr-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--stroke);
+  padding: .25rem .5rem; border-radius: 999px; font-size: clamp(.7rem, .55rem + .4vw, .8rem);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);
+}
+
+/* Price */
+.pr-price { display: grid; gap: .15rem; margin-top: .1rem; }
+.pr-price__main { font-size: clamp(1.4rem, 1rem + 2.5vw, 2rem); font-weight: 900; letter-spacing: -0.01em; }
+.pr-price__unit { color: var(--muted); margin-left: .3rem; font-weight: 600; font-size: clamp(.95rem, .8rem + .6vw, 1rem); }
+.pr-price__sub { color: var(--muted); font-size: clamp(.8rem, .7rem + .4vw, .9rem); }
+
+/* Features list */
+.pr-list { margin: .2rem 0 .2rem; display: grid; gap: clamp(.35rem, .6vw, .5rem); }
+.pr-li { display: grid; grid-template-columns: clamp(16px, 2.3vw, 18px) 1fr; gap: .5rem; align-items: start; }
+
+/* Icons follow theme color (white in dark, black in light) */
+.pr-li__ic {
+  width: clamp(16px, 2.3vw, 18px); height: clamp(16px, 2.3vw, 18px);
+  stroke: currentColor; stroke-width: 2.4; fill: none; opacity: .95; color: var(--text);
+}
+/* Muted variant derives from current text color for good contrast in both themes */
+.pr-li__ic--muted {
+  stroke: currentColor; opacity: .6;
+  color: color-mix(in oklab, var(--text) 65%, transparent);
+}
+
+.pr-li--no span { color: color-mix(in oklab, var(--muted), white 2%); }
+
+/* Card footer */
+.pr-card__footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
+.pr-spacer { width: 1px; height: 1px; }
+
+/* Buttons */
+.pr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 12px; border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text); text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.pr-btn:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent2), white 35%); }
+.pr-btn--mini { padding: .5rem .7rem; font-size: clamp(.82rem, .7rem + .4vw, .9rem); }
+.pr-btn--primary {
+  padding: clamp(.7rem, 1.2vw, .85rem) clamp(1rem, 1.8vw, 1.1rem);
+  font-weight: 700; margin-right: .5rem;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent1), white 12%), color-mix(in oklab, var(--accent2), white 10%));
+  box-shadow: 0 12px 28px rgba(14,165,233,.18);
+  font-size: clamp(.9rem, .8rem + .5vw, 1rem);
+}
+.pr-btn--ghost {
+  padding: clamp(.7rem, 1.2vw, .85rem) clamp(1rem, 1.8vw, 1.1rem);
+  font-weight: 700; background: transparent;
+  font-size: clamp(.9rem, .8rem + .5vw, 1rem);
+}
+
+/* Footer */
+.pr-foot { text-align: center; margin-top: clamp(1rem, 2vw, 1.6rem); }
+.pr-note { color: var(--muted); font-size: clamp(.85rem, .7rem + .5vw, .95rem); margin-bottom: .8rem; }
+.pr-cta { display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; }
+
+/* System light defaults (tokens only). Text/icon color finalized by .p--light/.p--dark below. */
+@media (prefers-color-scheme: light) {
+  .pr-wrap {
+    --panel: rgba(255,255,255,0.95);
+    --panel-2: rgba(255,255,255,0.88);
+    --stroke: rgba(0,0,0,0.08);
+    --text: #0b0b0c; /* will be overridden to pure #000 by .p--light */
+    --muted: #6b7280;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pr-card { transition: none !important; animation: none !important; }
+  .pr-switch__knob { transition: none !important; }
+}
+
+/* ----------------------------
+   Explicit Theme Overrides
+   (final authority for text/icon color)
+   ---------------------------- */
+/* Add one of these classes to the same element as .pr-wrap */
+.pr-wrap.p--light { --text: #000000; }
+.pr-wrap.p--dark  { --text: #ffffff; }

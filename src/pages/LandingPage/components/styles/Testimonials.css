@@ -1,0 +1,257 @@
+/* ===========================
+   Advanced Testimonials Styles
+   =========================== */
+
+.t-wrap {
+  --bg: #0a0b0f;
+  --panel: rgba(255,255,255,0.06);
+  --panel-2: rgba(255,255,255,0.035);
+  --stroke: rgba(255,255,255,0.12);
+  --text: #eceff3;           /* will be overridden by theme classes */
+  --muted: #9aa3b2;
+  --accent1: #7c3aed;
+  --accent2: #22d3ee;
+  --accent3: #14f195;
+  --shadow: 0 18px 50px rgba(0,0,0,0.45);
+
+  position: relative;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 3.5rem 1rem;
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* Ambient gradient field */
+.t-bg {
+  position: absolute; inset: -20% -10% -10% -10%;
+  background:
+    radial-gradient(60rem 35rem at 20% 10%, rgba(124,58,237,0.18), transparent 55%),
+    radial-gradient(40rem 25rem at 85% 0%, rgba(34,211,238,0.15), transparent 60%),
+    radial-gradient(30rem 20rem at 50% 100%, rgba(20,241,149,0.10), transparent 65%);
+  filter: blur(28px);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.t-head {
+  text-align: center;
+  margin-bottom: 1.75rem;
+  position: relative;
+  z-index: 2;
+}
+.t-title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem);
+  background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.t-subtitle {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- Mobile carousel ---------- */
+.t-snap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 0.9rem;
+
+  /* key fixes to avoid page jumping */
+  overflow-x: auto;                 /* allow horizontal scroll in container */
+  overflow-y: visible;              /* prevent nested vertical scrollbars */
+  overscroll-behavior-x: contain;   /* keep momentum inside the carousel */
+  overscroll-behavior-y: none;      /* avoid nudging page vertically */
+  scrollbar-width: none;            /* hide scrollbar in Firefox */
+
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem 0.25rem 0.5rem 0.25rem;
+  position: relative;
+  z-index: 2;
+}
+.t-snap:focus {
+  outline: 2px solid color-mix(in oklab, var(--accent2), white 25%);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+.t-snap::-webkit-scrollbar { display: none; } /* hide scrollbar in WebKit */
+.t-snap__item { scroll-snap-align: center; }
+
+/* Mobile controls (shown on small screens only) */
+.sm-hidden { display: flex; }
+@media (min-width: 641px) { .sm-hidden { display: none; } }
+
+.t-controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.75rem; margin: 0.75rem 0 1.5rem;
+}
+.t-btn {
+  height: 36px; min-width: 36px; padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);                  /* inherits theme text color */
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+.t-btn:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent1), white 35%); }
+.t-btn:active { transform: translateY(0); }
+.t-btn.is-active { border-color: var(--accent2); }
+
+.t-dots { display: flex; align-items: center; gap: 0.5rem; }
+.t-dot {
+  --size: 10px;
+  width: var(--size); height: var(--size);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.3);
+  border: none; padding: 0; cursor: pointer; position: relative; overflow: hidden;
+}
+.t-dot.is-active { background: rgba(255,255,255,0.55); }
+.t-dot__progress {
+  position: absolute; left: 0; top: 0; height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  animation: dot-progress linear forwards;
+}
+@keyframes dot-progress { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .t-dot__progress { display: none; }
+}
+
+/* ---------- Desktop grid ---------- */
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  position: relative; z-index: 2;
+}
+.t-grid > figure:nth-child(1) { grid-column: span 6; }
+.t-grid > figure:nth-child(2) { grid-column: span 6; }
+.t-grid > figure:nth-child(3) { grid-column: span 4; }
+.t-grid > figure:nth-child(4) { grid-column: span 8; }
+@media (min-width: 1024px) {
+  .t-grid { gap: 1.25rem; }
+}
+
+/* ---------- Card ---------- */
+.t-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.2rem;
+  background:
+    linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
+  will-change: transform;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  color: var(--text);                 /* inherit theme text color */
+}
+.t-card:focus { outline: none; border-color: color-mix(in oklab, var(--accent2), white 35%); }
+.t-card:hover {
+  transform: translateY(-4px) perspective(800px) rotateX(1deg);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.5);
+}
+
+.t-card__glow {
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) padding-box,
+    conic-gradient(from 200deg at 50% 50%, var(--accent1), var(--accent2), var(--accent3), var(--accent1)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.7; filter: blur(0.4px); pointer-events: none;
+}
+
+.t-card__quote {
+  position: relative; margin: 0 0 1.05rem 0;
+  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.18rem);
+  line-height: 1.7;
+  color: var(--text);                 /* theme-driven (white in dark, black in light) */
+  text-wrap: pretty;
+}
+.t-card__quote::before {
+  content: "“"; position: absolute; left: -0.35rem; top: -0.75rem;
+  font-size: 3rem; line-height: 1; opacity: 0.12; pointer-events: none;
+}
+
+.t-card__footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+}
+.t-card__person { display: flex; align-items: center; gap: 0.75rem; }
+.t-card__avatar {
+  width: 46px; height: 46px; border-radius: 999px;
+  border: 1px solid var(--stroke); object-fit: cover; background: #0d0f13;
+}
+.t-card__avatar--placeholder {
+  display: grid; place-items: center; font-weight: 800;
+  color: var(--text);                 /* use theme text color */
+}
+.t-card__meta { display: grid; gap: 0.15rem; }
+.t-card__name { font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+.t-card__role { font-size: 0.86rem; color: var(--muted); }
+.t-card__rating { margin-top: 0.15rem; color: var(--text); }
+
+.t-card__logo {
+  width: 78px; height: 30px; object-fit: contain; opacity: 0.95;
+  filter: drop-shadow(0 0 0.25px rgba(0,0,0,0.15));
+}
+
+/* ---------- Stars ---------- */
+.t-stars { display: inline-flex; align-items: center; gap: 2px; color: var(--text); } /* icons follow theme color */
+.t-star { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.9; }
+.t-star.is-full { fill: currentColor; }
+.t-star.is-half { /* fill provided inline via gradient; stroke stays currentColor */ }
+.t-star.is-empty { opacity: 0.55; }
+
+/* ---------- Logos marquee ---------- */
+.t-marquee {
+  margin-top: 1.35rem; overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  position: relative; z-index: 2;
+}
+.t-marquee__track {
+  display: flex; gap: 2.5rem; align-items: center;
+  animation: marquee 22s linear infinite;
+}
+.t-marquee__item img { height: 22px; opacity: 0.8; filter: grayscale(10%); }
+.t-marquee__fallback { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+.t-marquee:hover .t-marquee__track { animation-play-state: paused; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Light mode (system preference) ---------- */
+/* You can keep this for other variables; text/icons are controlled by theme classes below */
+@media (prefers-color-scheme: light) {
+  .t-wrap {
+    --bg: #fafafa;
+    --panel: rgba(255,255,255,0.95);
+    --panel-2: rgba(255,255,255,0.88);
+    --stroke: rgba(0,0,0,0.08);
+    --text: #0b0b0c;   /* will be overridden by .t--light below to pure #000 */
+    --muted: #6b7280;
+  }
+  /* .t-card__quote now inherits from var(--text), so no explicit color needed */
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .t-card, .t-btn, .t-marquee__track, .t-dot__progress { transition: none !important; animation: none !important; }
+}
+
+/* Small polish */
+.t-card:focus-visible { outline: 2px solid color-mix(in oklab, var(--accent1), white 25%); outline-offset: 3px; border-radius: 18px; }
+
+/* ---------- Explicit Theme Overrides (final authority) ---------- */
+/* Attach either .t--light or .t--dark to the same element as .t-wrap */
+
+.t-wrap.t--light { --text: #000000; }  /* black text & icons */
+.t-wrap.t--dark  { --text: #ffffff; }  /* white text & icons */

@@ -1,0 +1,125 @@
+/* ===========================
+   Partners — Seamless Circular Marquee
+   =========================== */
+
+.pt-wrap {
+  --space: clamp(0.75rem, 1vw, 1rem);
+  --space-lg: clamp(1rem, 2vw, 1.5rem);
+  --radius: clamp(14px, 2vw, 18px);
+
+  --bg: #0a0b0f;
+  --panel: rgba(255,255,255,0.06);
+  --panel-2: rgba(255,255,255,0.035);
+  --stroke: rgba(255,255,255,0.12);
+  --text: #eceff3;
+  --muted: #9aa3b2;
+  --accent1: #7c3aed;
+  --accent2: #22d3ee;
+  --accent3: #14f195;
+
+  position: relative;
+  max-width: min(96rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  color: var(--text);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pt-bg {
+  position: absolute; inset: -20% -10% -10% -10%;
+  background:
+    radial-gradient(70rem 40rem at 15% 5%, rgba(124,58,237,0.18), transparent 55%),
+    radial-gradient(48rem 28rem at 85% 0%, rgba(34,211,238,0.15), transparent 60%),
+    radial-gradient(40rem 24rem at 50% 100%, rgba(20,241,149,0.10), transparent 65%);
+  filter: blur(28px);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.pt-head { text-align: center; margin-bottom: var(--space-lg); position: relative; z-index: 2; }
+.pt-title {
+  font-weight: 900; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.6rem);
+  background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pt-subtitle { margin-top: .6rem; color: var(--muted); font-size: clamp(.9rem, .6rem + .8vw, 1.05rem); }
+
+/* Marquees */
+.pt-marquees { display: grid; gap: clamp(.7rem, 1.5vw, 1rem); position: relative; z-index: 2; }
+.pt-marquee {
+  --copies: 2;         /* how many times the content is repeated (>=2) */
+  --speed: 26s;        /* loop duration */
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+.pt-marquee__track {
+  display: flex; align-items: center; gap: clamp(1.4rem, 2.4vw, 2.2rem);
+  padding: clamp(.6rem, 1vw, .8rem) clamp(.8rem, 1.4vw, 1rem);
+  animation: pt-slide var(--speed) linear infinite;
+  will-change: transform;
+}
+.pt-marquee.is-reverse .pt-marquee__track { animation-direction: reverse; }
+.pt-marquee:hover .pt-marquee__track { animation-play-state: paused; }
+
+/* The key: move exactly one copy width for perfect wrap */
+@keyframes pt-slide {
+  from { transform: translate3d(0,0,0); }
+  to   { transform: translate3d(calc(-100% / var(--copies)), 0, 0); }
+}
+
+/* Logos */
+.pt-logo a { display: inline-flex; align-items: center; justify-content: center; }
+.pt-logo__img {
+  height: clamp(18px, 3.6vw, 28px);
+  max-width: clamp(90px, 16vw, 180px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 0.25px rgba(0,0,0,0.2));
+  opacity: .92;
+  transition: filter .2s ease, opacity .2s ease, transform .2s ease;
+}
+.pt-logo__img.is-muted { filter: grayscale(100%) contrast(1.05) opacity(.85); }
+.pt-logo__img:hover { opacity: 1; transform: translateY(-1px); filter: none; }
+
+/* Reduced-motion fallback grid (hidden by default) */
+.pt-grid {
+  display: none;
+  list-style: none; margin: clamp(1rem, 2vw, 1.5rem) 0 0; padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: clamp(.6rem, 1.2vw, 1rem);
+}
+.pt-grid__item {
+  display: grid; place-items: center;
+  padding: clamp(.5rem, 1vw, .8rem);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+.pt-grid__item img {
+  height: clamp(20px, 3.8vw, 30px);
+  max-width: clamp(100px, 18vw, 200px);
+  object-fit: contain; opacity: .95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-marquees { display: none; }
+  .pt-grid { display: grid; }
+}
+
+/* Light mode */
+@media (prefers-color-scheme: light) {
+  .pt-wrap {
+    --panel: rgba(255,255,255,0.95);
+    --panel-2: rgba(255,255,255,0.88);
+    --stroke: rgba(0,0,0,0.08);
+    --text: #0b0b0c;
+    --muted: #6b7280;
+  }
+}

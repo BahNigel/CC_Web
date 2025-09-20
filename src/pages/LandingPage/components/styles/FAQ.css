@@ -1,0 +1,238 @@
+/* ===========================
+   FAQ — Premium, Accessible, Responsive
+   =========================== */
+
+.faq-wrap {
+  --space: clamp(0.75rem, 1vw, 1rem);
+  --space-lg: clamp(1rem, 2vw, 1.5rem);
+  --radius: clamp(14px, 2vw, 18px);
+
+  --bg: #0a0b0f;
+  --panel: rgba(255,255,255,0.06);
+  --panel-2: rgba(255,255,255,0.035);
+  --stroke: rgba(255,255,255,0.12);
+
+  /* theme tokens (text/muted can be overridden by .q--light/.q--dark) */
+  --text: #eceff3;
+  --muted: #9aa3b2;
+
+  --accent1: #7c3aed;
+  --accent2: #22d3ee;
+  --accent3: #14f195;
+  --shadow: 0 18px 50px rgba(0,0,0,0.45);
+
+  position: relative;
+  max-width: min(96rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  color: var(--text);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.faq-bg {
+  position: absolute; inset: -20% -10% -10% -10%;
+  background:
+    radial-gradient(70rem 40rem at 15% 5%, rgba(124,58,237,0.18), transparent 55%),
+    radial-gradient(48rem 28rem at 85% 0%, rgba(34,211,238,0.15), transparent 60%),
+    radial-gradient(40rem 24rem at 50% 100%, rgba(20,241,149,0.10), transparent 65%);
+  filter: blur(28px);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.faq-head { text-align: center; margin-bottom: var(--space-lg); position: relative; z-index: 2; }
+.faq-title {
+  font-weight: 900; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.6rem);
+  background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.faq-subtitle { margin-top: .6rem; color: var(--muted); font-size: clamp(.9rem, .6rem + .8vw, 1.05rem); }
+
+/* Search */
+.faq-search {
+  margin: 0.9rem auto 0;
+  max-width: 680px;
+  position: relative;
+}
+.faq-search__icon {
+  position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+  opacity: .75;
+}
+/* ICONS follow theme color */
+.faq-ic {
+  width: clamp(18px, 2.8vw, 20px); height: clamp(18px, 2.8vw, 20px);
+  stroke: currentColor; stroke-width: 1.8; fill: none; color: var(--text);
+}
+.faq-search__input {
+  width: 100%;
+  border-radius: 999px;
+  padding: .75rem .9rem .75rem 2.4rem;
+  border: 1px solid var(--stroke);
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  outline: none;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.faq-search__input::placeholder { color: var(--muted); opacity: .9; }
+.faq-search__input:focus {
+  border-color: color-mix(in oklab, var(--accent2), white 35%);
+  box-shadow: 0 10px 28px rgba(14,165,233,.15);
+}
+
+/* Pills */
+.faq-pills {
+  display: flex; gap: .5rem; justify-content: center;
+  margin-top: 1rem; flex-wrap: wrap;
+  overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+}
+.faq-pills::-webkit-scrollbar { display: none; }
+.faq-pill {
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);
+  padding: .5rem .9rem; border-radius: 999px; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  white-space: nowrap;
+  font-size: clamp(.85rem, .7rem + .5vw, .95rem);
+}
+.faq-pill:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent2), white 25%); }
+.faq-pill.is-active {
+  border-color: color-mix(in oklab, var(--accent1), white 35%);
+  background: linear-gradient(90deg, rgba(124,58,237,0.15), rgba(34,211,238,0.15));
+}
+
+/* Tools */
+.faq-tools {
+  display: flex; gap: .6rem; justify-content: center; margin-top: .9rem; flex-wrap: wrap;
+}
+.faq-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px; border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text); text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  padding: .55rem .9rem; font-size: clamp(.85rem, .7rem + .5vw, .95rem);
+}
+.faq-btn:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent2), white 35%); }
+
+/* List & Items */
+.faq-list {
+  list-style: none; margin: clamp(1rem, 2vw, 1.5rem) auto 0; padding: 0;
+  display: grid; gap: clamp(.8rem, 2vw, 1.1rem);
+  max-width: 1000px;
+  position: relative; z-index: 2;
+}
+.faq-empty {
+  text-align: center; color: var(--muted);
+  border: 1px dashed var(--stroke);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.faq-item {
+  position: relative; border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--stroke); box-shadow: var(--shadow); overflow: hidden;
+  animation: faq-fadeIn .55s cubic-bezier(.2,.9,.25,1) both;
+  animation-delay: var(--delay, 0ms);
+  color: var(--text); /* ensure content follows theme */
+}
+@keyframes faq-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Gradient border + glow */
+.faq-card__border {
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) padding-box,
+    conic-gradient(from 200deg at 50% 50%, var(--accent1), var(--accent2), var(--accent3), var(--accent1)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.7; filter: blur(0.4px); pointer-events: none;
+}
+.faq-card__glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(380px 220px at 20% 0%, rgba(124,58,237,0.10), transparent 60%),
+              radial-gradient(320px 180px at 85% 10%, rgba(34,211,238,0.10), transparent 70%);
+  mix-blend-mode: screen; opacity: .9;
+}
+
+/* Question button */
+.faq-q {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: .6rem; padding: clamp(.9rem, 1.6vw, 1.1rem) clamp(1rem, 2vw, 1.25rem);
+  background: transparent; border: none; color: var(--text); cursor: pointer;
+}
+.faq-q:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent2), white 30%); outline-offset: 2px; border-radius: var(--radius);
+}
+.faq-q__text { font-weight: 700; letter-spacing: -0.01em; font-size: clamp(1rem, .85rem + 1vw, 1.1rem); }
+.faq-q__icons { display: inline-flex; align-items: center; gap: .4rem; }
+
+/* chevron & other inline icons follow theme color */
+.faq-chevron,
+.faq-q__icons svg { color: var(--text); stroke: currentColor; }
+
+/* Copy link */
+.faq-link {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: var(--text);
+}
+.faq-link:hover { border-color: color-mix(in oklab, var(--accent2), white 35%); transform: translateY(-1px); }
+.faq-link svg { color: inherit; stroke: currentColor; }
+.faq-link__toast {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,.75); color: white; border-radius: 8px; padding: .25rem .45rem;
+  font-size: .75rem; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.faq-link__toast.is-show { opacity: 1; }
+
+/* Answer (animated open/close with CSS grid trick) */
+.faq-a {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .28s ease;
+  padding: 0 clamp(1rem, 2vw, 1.25rem) clamp(.9rem, 1.4vw, 1.1rem);
+}
+.faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+.faq-a__inner { overflow: hidden; }
+.faq-a__text { color: var(--muted); font-size: clamp(.95rem, .8rem + .6vw, 1rem); }
+
+/* Footer */
+.faq-foot { text-align: center; margin-top: clamp(1rem, 2vw, 1.4rem); }
+.faq-note { color: var(--muted); font-size: clamp(.85rem, .7rem + .5vw, .95rem); }
+.faq-link-text { color: color-mix(in oklab, var(--accent2), white 10%); text-decoration: none; }
+.faq-link-text:hover { text-decoration: underline; }
+
+/* System light defaults (tokens only). Text/icon color finalized by .q--light/.q--dark below. */
+@media (prefers-color-scheme: light) {
+  .faq-wrap {
+    --panel: rgba(255,255,255,0.95);
+    --panel-2: rgba(255,255,255,0.88);
+    --stroke: rgba(0,0,0,0.08);
+    --text: #0b0b0c; /* will be overridden to pure #000 by .q--light */
+    --muted: #6b7280;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .faq-item { transition: none !important; animation: none !important; }
+  .faq-a { transition: none !important; }
+}
+
+/* ----------------------------
+   Explicit Theme Overrides
+   (final authority for text/icon color)
+   ---------------------------- */
+/* Add one of these classes to the same element as .faq-wrap */
+.faq-wrap.q--light { --text: #000000; }
+.faq-wrap.q--dark  { --text: #ffffff; }
