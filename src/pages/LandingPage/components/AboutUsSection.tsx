@@ -1,72 +1,48 @@
+// src/pages/LandingPage/components/AboutUsSection.tsx
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./styles/AboutUsSection.css";
+import {
+  fetchLandingContent,
+  fetchGeneral,
+  type General,
+  type LandingContent,
+  type AboutSection,
+} from "../../../lib/landingContent";
 
-type AboutUsItem = {
-  id: string;
-  title: string;
-  subtitle: string;
-  body: string;
-  image: string;
-};
+import { FaUsers, FaCross, FaBible, FaDove, FaPrayingHands } from "react-icons/fa";
 
 export default function AboutUsSection() {
-  const items: AboutUsItem[] = [
-    {
-      id: "faith",
-      title: "Rooted in Faith",
-      subtitle: "Values that guide every decision",
-      body:
-        "We integrate timeless Christian principles into modern life—shaping how we learn, heal, build wealth, and connect. Our culture champions integrity, compassion, and service.",
-      image:
-        "https://media.istockphoto.com/id/163689960/photo/paper-men-joining-together-as-team-union-family-or-network.jpg?s=1024x1024&w=is&k=20&c=c9qYl7pIkGHIgR8yMvbZtX6mvMEvuHOgAnKG07y174g=",
-    },
-    {
-      id: "education",
-      title: "Education",
-      subtitle: "From core understanding to real-world application",
-      body:
-        "Curricula, mentorship, and tools that turn knowledge into practice. We focus on strong fundamentals, clear structure, and measurable growth across disciplines.",
-      image:
-        "https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1600&auto=format&fit=crop",
-    },
-    {
-      id: "health",
-      title: "Health",
-      subtitle: "Whole-person well-being",
-      body:
-        "Practical guidance for body and mind—preventive care, healthy habits, and supportive communities that make consistency easier than willpower.",
-      image:
-        "https://images.unsplash.com/photo-1554284126-aa88f22d8b74?q=80&w=1600&auto=format&fit=crop",
-    },
-    {
-      id: "finance",
-      title: "Finance & Marketing",
-      subtitle: "Stewardship, skill, and sustainable growth",
-      body:
-        "We teach ethical finance, smart budgeting, and entrepreneurial marketing—so people can build resilient income streams without compromising their values.",
-      image:
-        "https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1600&auto=format&fit=crop",
-    },
-    {
-      id: "social",
-      title: "Social Life",
-      subtitle: "Community that actually helps you grow",
-      body:
-        "A healthy social graph: meaningful connections, accountability, and joyful experiences—online and offline—that reinforce your goals.",
-      image:
-        "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1600&auto=format&fit=crop",
-    },
-  ];
+  const [content, setContent] = useState<LandingContent | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [ui, setUI] = useState<General | null>(null);
+
+  // Fetch content (en) on mount
+  useEffect(() => {
+    fetchLandingContent("en")
+      .then(setContent)
+      .catch((e) => setErr(e.message));
+    fetchGeneral("en")
+      .then(setUI)
+      .catch((e) => setErr(e.message));
+  }, []);
+
+  // Derived items from JSON (safe fallback to empty array before load)
+  const items: AboutSection[] = content?.aboutUs.sections ?? [];
 
   const [index, setIndex] = useState(0);
   const sectionRef = useRef<HTMLElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastSwitchRef = useRef(0);
 
-  // compute using page scrollY vs section offsetTop (more reliable with sticky)
+  // Keep selected index in range if items length changes
+  useEffect(() => {
+    setIndex((i) => Math.min(Math.max(0, i), Math.max(0, items.length - 1)));
+  }, [items.length]);
+
+  // compute using page scrollY vs section offsetTop (works with sticky)
   const computeAndSetIndex = useCallback(() => {
     const el = sectionRef.current;
-    if (!el) return;
+    if (!el || items.length === 0) return;
 
     const vh = window.innerHeight || document.documentElement.clientHeight;
     const pageTop = el.offsetTop; // distance from document top
@@ -113,7 +89,7 @@ export default function AboutUsSection() {
   // Smooth scroll + immediate visual switch (don’t wait for the scroll handler)
   const scrollToIndex = (target: number) => {
     const el = sectionRef.current;
-    if (!el) return;
+    if (!el || items.length === 0) return;
 
     const clamped = Math.max(0, Math.min(target, items.length - 1));
     setIndex(clamped); // switch panel/image NOW
@@ -129,11 +105,32 @@ export default function AboutUsSection() {
     window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
+  if (err) {
+    return (
+      <section className="aboutus">
+        <div className="aboutus__right" style={{ padding: 24 }}>
+          <p className="text-red-500">{ui?.error}: {err}</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (!content || items.length === 0) {
+    return (
+      <section className="aboutus">
+        <div className="aboutus__right" style={{ padding: 24 }}>
+          {ui?.loading}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="about"
       ref={sectionRef}
       className="aboutus"
+      // CSS var to let your styles know how many steps exist
       style={{ ["--steps" as any]: String(items.length) }}
     >
       <div className="aboutus__sticky">
@@ -152,16 +149,19 @@ export default function AboutUsSection() {
         {/* Right: Copy */}
         <div className="aboutus__right">
           {items.map((item, i) => (
+            <>
             <article
               key={item.id}
               className={`aboutus__panel ${i === index ? "is-active" : ""}`}
               aria-hidden={i !== index}
             >
-              <div className="aboutus__eyebrow">About Us</div>
+              <div className="aboutus__eyebrow">{content.aboutUs.title}</div>
               <h2 className="aboutus__title">{item.title}</h2>
               <h3 className="aboutus__subtitle">{item.subtitle}</h3>
               <p className="aboutus__body">{item.body}</p>
             </article>
+            
+            </>
           ))}
 
           {/* Progress dots */}
@@ -176,6 +176,36 @@ export default function AboutUsSection() {
               />
             ))}
           </div>
+          {/* Cube — centered and a few px after the text */}
+          <div className="aboutus__cubeWrap" aria-hidden="true">
+            <div className="scene">
+              <div className="cube">
+                <div className="face front"><span className="face__inner">CC</span></div>
+
+                <div className="face back">
+                  <span className="face__inner"><FaBible size={28} /></span>
+                </div>
+
+                <div className="face right">
+                  <span className="face__inner"><FaCross size={28} /></span>
+                </div>
+
+                <div className="face left">
+                  <span className="face__inner"><FaUsers size={28} /></span>
+                </div>
+
+                <div className="face top">
+                  <span className="face__inner"><FaDove size={28} /></span>
+                </div>
+
+                <div className="face bottom">
+                  <span className="face__inner"><FaPrayingHands size={28} /></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
         </div>
       </div>
     </section>

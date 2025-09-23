@@ -1,0 +1,76 @@
+/* src/pages/Product/styles/product.css */
+
+/* --- Theme tokens --- */
+:root{
+  --bg:#ffffff;--text:#0b0f19;--muted:#667085;--card:#ffffff;--border:rgba(2,6,23,.08);
+  --primary:#4f46e5;--primary-contrast:#ffffff;--accent:#22d3ee;--ring:rgba(79,70,229,.35);
+  --surface:#f8fafc;--shadow:0 10px 30px rgba(2,6,23,.08);--radius:16px;
+  --chip-bg: color-mix(in oklab, var(--primary) 10%, var(--surface));
+}
+[data-theme="dark"]{
+  --bg:#050508;--text:#f8fafc;--muted:#cbd5e1;--card:#0b0f19;--border:rgba(248,250,252,.1);
+  --primary:#818cf8;--primary-contrast:#0b0f19;--accent:#22d3ee;--ring:rgba(129,140,248,.5);
+  --surface:#0f172a;--shadow:0 10px 30px rgba(0,0,0,.4);
+  --chip-bg: color-mix(in oklab, var(--primary) 16%, var(--surface));
+}
+
+/* --- Layout --- */
+.product{background:var(--bg);color:var(--text);min-height:100vh;}
+.wrap{max-width:1140px;margin:0 auto;padding:24px 20px;}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;}
+@media (max-width:1080px){.page{grid-template-columns:1fr;}}
+
+.title{font-size:clamp(1.4rem, 2.6vw, 2rem);line-height:1.2;margin:10px 0 6px;}
+.subtitle{color:var(--muted);margin:0 0 10px;}
+.section-title{font-size:1.3rem;margin:14px 0 8px;}
+.sep{height:1px;background:var(--border);margin:18px 0;}
+.note{color:var(--muted);font-size:.95rem;}
+
+/* --- Gallery --- */
+.gallery{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:12px;}
+.hero-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--surface);}
+.thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:120px;gap:10px;overflow:auto;margin-top:10px;scrollbar-width:none;}
+.thumbs::-webkit-scrollbar{display:none;}
+.thumb{width:120px;height:72px;object-fit:cover;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;}
+.thumb.active{outline:3px solid var(--ring);}
+
+/* --- Info card --- */
+.info{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:14px;margin-top:12px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.badge{background:var(--chip-bg);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:.78rem;}
+.badge.green{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);}
+.price{font-size:1.4rem;font-weight:700;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.tag{background:var(--chip-bg);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:.78rem;}
+
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px;margin-top:8px;}
+.kv .k{color:var(--muted);}
+.kv .v{}
+
+/* --- Seller card --- */
+.seller{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:14px;}
+.avatar{width:48px;height:48px;border-radius:999px;border:1px solid var(--border);object-fit:cover;background:var(--surface);}
+.srow{display:flex;gap:12px;align-items:center;}
+.sname{font-weight:700;}
+.smeta{color:var(--muted);font-size:.92rem;}
+.btn{
+  appearance:none;border:1px solid var(--border);background:var(--primary);color:var(--primary-contrast);
+  padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px color-mix(in oklab, var(--primary) 24%, transparent);}
+.btn.secondary{background:var(--surface);color:var(--text);}
+
+/* --- Contact box --- */
+.contact{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:14px;margin-top:12px;display:grid;gap:8px;}
+.inline{color:var(--primary);text-decoration:none;font-weight:600;}
+.inline:hover{text-decoration:underline;}
+
+/* --- FAQs & Recommended --- */
+.faq{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:14px;}
+.grid{display:grid;gap:16px;}
+.grid.recs{grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));}
+.card{background:color-mix(in oklab, var(--card) 80%, transparent);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;}
+.recthumb{width:100%;height:140px;object-fit:cover;background:var(--surface);display:block;}
+.card .box{padding:10px;}
+.meta{color:var(--muted);font-size:.9rem;}

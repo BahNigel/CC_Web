@@ -1,0 +1,87 @@
+{
+  "meta": { "version": 1, "slug": "shipping-reliability-playbook" },
+  "hero": {
+    "title": "Shipping Reliability: The Playbook",
+    "excerpt": "A practical guide to small, safe releases you can ship every week."
+  },
+  "date": "2025-09-12",
+  "readingTime": "7 min",
+  "category": "Engineering",
+  "cover": "/media/blogs/reliability.jpg",
+  "author": {
+    "name": "N. Bah",
+    "avatar": "https://i.pravatar.cc/80?img=15",
+    "href": "/authors/nbah"
+  },
+  "tags": ["engineering", "devops", "releases"],
+  "blocks": [
+    { "type": "heading", "depth": 2, "text": "Why small, safe releases" },
+    {
+      "type": "paragraph",
+      "text": "Small batches reduce risk and cycle time. Pair this with feature flags and you get predictable delivery without heroics."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Reduce change surface area",
+        "Detect issues earlier",
+        "Rollback instantly"
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "tip",
+      "text": "Use feature flags for anything user-visible. Ship dark, flip safely."
+    },
+    { "type": "heading", "depth": 2, "text": "Observability you can trust" },
+    {
+      "type": "paragraph",
+      "text": "Make logs, metrics, and traces first-class. Add SLOs and alerts with sensible thresholds."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "caption": "Install the CLI",
+      "code": "npm i -g cc-cli\ncc auth login\ncc deploy --canary --trace"
+    },
+    {
+      "type": "image",
+      "src": "/media/blogs/obs-dashboard.png",
+      "alt": "Observability dashboard with latency and error budgets"
+    },
+    {
+      "type": "quote",
+      "text": "You don’t rise to the level of your goals; you fall to the level of your systems.",
+      "cite": "James Clear"
+    },
+    { "type": "heading", "depth": 3, "text": "Runbook essentials" },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Define the SLO + alert",
+        "Document rollback steps",
+        "Test the on-call path"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Practice incident drills quarterly. Reward calm, not cowboy fixes."
+    }
+  ],
+  "related": [
+    {
+      "title": "Observability That Matters",
+      "href": "/blog/observability-that-matters",
+      "cover": "/media/blogs/observability.jpg",
+      "date": "2025-09-08"
+    },
+    {
+      "title": "Small, Safe Releases",
+      "href": "/blog/safe-releases",
+      "cover": "/media/blogs/safe-releases.jpg",
+      "date": "2025-08-30"
+    }
+  ]
+}

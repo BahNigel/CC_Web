@@ -1,0 +1,108 @@
+{
+  "error": "Failed to load header",
+  "loading": "Loading header...",
+  "brand": {
+    "homeHref": "/",
+    "abbr": "CC",
+    "nameMain": "Christian",
+    "nameAccent": "Community",
+    "ariaHome": "Homepage"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Primary"
+  },
+  "search": {
+    "placeholder": "Search site…",
+    "toggleAria": "Toggle search",
+    "inputAria": "Search site"
+  },
+  "locale": {
+    "code": "EN",
+    "ariaLabel": "Change language"
+  },
+  "notifications": {
+    "ariaLabel": "Notifications"
+  },
+  "theme": {
+    "ariaLabel": "Toggle theme",
+    "srToggle": "Toggle theme"
+  },
+  "user": {
+    "ariaLabel": "Account menu",
+    "defaultName": "Guest"
+  },
+  "cta": {
+    "label": "Join KIS",
+    "href": "/kis/join"
+  },
+  "mobile": {
+    "openMenuAria": "Open menu",
+    "closeMenuAria": "Close menu"
+  },
+  "nav": [
+    {
+      "label": "About",
+      "href": "#about",
+      "children": [
+        { "label": "Mission & Vision", "desc": "Why we exist and where we’re going", "href": "/about/mission-vision" },
+        { "label": "Leadership & Governance", "desc": "Executive team and oversight", "href": "/about/leadership" },
+        { "label": "Organizational Structure", "desc": "How CC & ventures fit together", "href": "/about/structure" },
+        { "label": "Culture & Values", "desc": "Faith, excellence, integrity, compassion", "href": "/about/culture" },
+        { "label": "Careers", "desc": "Join the mission", "href": "/careers" },
+        { "label": "Contact", "desc": "Get in touch", "href": "/contact" }
+      ]
+    },
+    {
+      "label": "Resources",
+      "href": "/resources",
+      "children": [
+        { "label": "Blog & Articles", "desc": "Insights & stories", "href": "/blog" },
+        { "label": "Guides & Tutorials", "desc": "How-tos and best practices", "href": "/guides" },
+        { "label": "Security & Trust Center", "desc": "Compliance & safety", "href": "/security" },
+        { "label": "Research & Whitepapers", "desc": "Deep dives & reports", "href": "/research" }
+      ]
+    },
+    {
+      "label": "Community",
+      "href": "/community",
+      "children": [
+        { "label": "Events Calendar", "desc": "Live & online events", "href": "/community/events" },
+        { "label": "Forums & Discussions", "desc": "Ask, learn, share", "href": "/community/forums" },
+        { "label": "Testimonials", "desc": "Stories of impact", "href": "/community/testimonials" },
+        { "label": "Partner With Us", "desc": "Churches, NGOs, business", "href": "/community/partners" },
+        { "label": "Volunteer & Careers", "desc": "Serve or work at CC", "href": "/community/volunteer" }
+      ]
+    },
+    {
+      "label": "Media",
+      "href": "/media",
+      "children": [
+        { "label": "Press Releases", "desc": "Official announcements", "href": "/media/press" },
+        { "label": "Media Coverage", "desc": "What others say", "href": "/media/coverage" },
+        { "label": "Podcasts & Interviews", "desc": "Listen & learn", "href": "/media/podcasts" },
+        { "label": "Newsletter Archive", "desc": "Past editions", "href": "/media/newsletter" }
+      ]
+    },
+    {
+      "label": "Docs",
+      "href": "/docs",
+      "children": [
+        { "label": "Developer Docs", "desc": "Build with our APIs", "href": "/docs" },
+        { "label": "API Reference", "desc": "Endpoints & schemas", "href": "/docs/api" },
+        { "label": "SDKs & Examples", "desc": "Quick starts", "href": "/docs/sdk" },
+        { "label": "Status", "desc": "Uptime & incidents", "href": "/status" },
+        { "label": "Changelog", "desc": "What’s new", "href": "/docs/changelog" }
+      ]
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing",
+      "children": [
+        { "label": "KIS Premium", "desc": "Individual & Partner plans", "href": "/kis/pricing" },
+        { "label": "KIE Online", "desc": "Course & subscription plans", "href": "/kie/online#pricing" },
+        { "label": "KIP Fees", "desc": "Wallet, P2P, merchant rates", "href": "/kip/pricing" }
+      ]
+    }
+  ]
+}

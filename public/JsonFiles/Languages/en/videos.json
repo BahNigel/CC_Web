@@ -1,0 +1,62 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "Videos",
+    "a11y": { "quickNav": "Jump to video sections" }
+  },
+  "categories": ["All", "Engineering", "Product", "Design", "ML/AI", "Company"],
+  "tags": ["observability", "security", "devops", "api", "design-systems", "ml", "genai", "product"],
+  "channels": [
+    { "id": "ch_cc", "name": "CC Official", "avatar": "https://i.pravatar.cc/120?img=12" },
+    { "id": "ch_eng", "name": "Engineering", "avatar": "https://i.pravatar.cc/120?img=15" },
+    { "id": "ch_design", "name": "Design", "avatar": "https://i.pravatar.cc/120?img=32" },
+    { "id": "ch_ml", "name": "ML & AI", "avatar": "https://i.pravatar.cc/120?img=8" }
+  ],
+  "videos": [
+    {
+      "videoId": "dQw4w9WgXcQ",
+      "title": "Shipping Reliability: The Playbook",
+      "channelId": "ch_eng",
+      "category": "Engineering",
+      "tags": ["devops"],
+      "durationSec": 582,
+      "publishedAt": "2025-09-12T10:00:00Z"
+    },
+    {
+      "videoId": "kXYiU_JCYtU",
+      "title": "Observability That Matters",
+      "channelId": "ch_cc",
+      "category": "Engineering",
+      "tags": ["observability", "devops"],
+      "durationSec": 410,
+      "publishedAt": "2025-09-08T09:20:00Z"
+    },
+    {
+      "videoId": "e-ORhEE9VVg",
+      "title": "Designing for Clarity Under Pressure",
+      "channelId": "ch_design",
+      "category": "Design",
+      "tags": ["design-systems"],
+      "durationSec": 305,
+      "publishedAt": "2025-08-20T14:30:00Z"
+    },
+    {
+      "videoId": "3JZ_D3ELwOQ",
+      "title": "Prompt Guardrails That Actually Work",
+      "channelId": "ch_ml",
+      "category": "ML/AI",
+      "tags": ["ml", "genai"],
+      "durationSec": 748,
+      "publishedAt": "2025-08-29T16:10:00Z"
+    },
+    {
+      "videoId": "tVj0ZTS4WF4",
+      "title": "Product Walkthrough: CC Platform v2",
+      "channelId": "ch_cc",
+      "category": "Product",
+      "tags": ["product", "api"],
+      "durationSec": 920,
+      "publishedAt": "2025-09-10T12:00:00Z"
+    }
+  ]
+}

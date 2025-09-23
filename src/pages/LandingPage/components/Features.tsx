@@ -1,20 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  type LandingContent,
+  type FeaturesSection as FeaturesSectionType,
+  type FeatureItem,
+  fetchLandingContent,
+} from "../../../lib/landingContent"; // ⬅️ keep your path
 import "./styles/Features.css";
 
 /* -----------------------------
-   Types & Feature Catalog
+   Icon Catalog (string → SVG)
 ------------------------------ */
-type Feature = {
-  key: string;
-  title: string;
-  blurb: string;
-  bullets?: string[];
-  badge?: string;
-  icon: React.ReactNode;
-  href?: string;
-  category: "platform" | "community" | "commerce";
-};
-
 const Icons = {
   Shield: (
     <svg viewBox="0 0 24 24" className="ftr-ic" aria-hidden="true">
@@ -56,77 +51,16 @@ const Icons = {
       <path d="M3 3v18h18M7 15v3M11 11v7M15 7v11M19 5v13" />
     </svg>
   ),
-};
+} as const;
 
-const FEATURES: Feature[] = [
-  {
-    key: "secure-auth",
-    title: "Secure Accounts",
-    blurb: "Modern authentication, role-based access, and audit trails.",
-    bullets: ["Email/OTP & social sign-in", "MFA-ready flows", "Activity logs"],
-    icon: Icons.Shield,
-    badge: "Security",
-    category: "platform",
-  },
-  {
-    key: "fast-performance",
-    title: "Fast & Reliable",
-    blurb: "Optimized APIs, caching, and background workers you can trust.",
-    bullets: ["Global CDN", "Retry & circuit-breakers", "Real-time updates"],
-    icon: Icons.Zap,
-    badge: "Performance",
-    category: "platform",
-  },
-  {
-    key: "modular-stack",
-    title: "Modular Stack",
-    blurb: "Clean architecture that scales from first users to thousands.",
-    bullets: ["Micro-ready boundaries", "Typed contracts", "CI/CD guardrails"],
-    icon: Icons.Layers,
-    category: "platform",
-  },
-  {
-    key: "community-hubs",
-    title: "Community Hubs",
-    blurb: "Spaces for small groups, counseling, and uplifting content.",
-    bullets: ["Private groups", "Events & reminders", "Content playlists"],
-    icon: Icons.Users,
-    badge: "New",
-    category: "community",
-  },
-  {
-    key: "multilingual",
-    title: "Multilingual by Design",
-    blurb: "Reach people in their language with smart translation.",
-    bullets: ["Auto-detect & translate", "RTL/LTR support", "Localized UI"],
-    icon: Icons.Globe,
-    category: "community",
-  },
-  {
-    key: "shop-listings",
-    title: "Shop Listings",
-    blurb: "Let sellers list products with delivery or pickup options.",
-    bullets: ["Door-to-door & in-store", "Inventory basics", "Payment-ready"],
-    icon: Icons.Bag,
-    category: "commerce",
-  },
-  {
-    key: "donations",
-    title: "Giving & Support",
-    blurb: "Simple ways to fund causes that matter to your community.",
-    bullets: ["One-time or recurring", "Receipts & reports", "Goal trackers"],
-    icon: Icons.Heart,
-    category: "commerce",
-  },
-  {
-    key: "insights",
-    title: "Insights & Reports",
-    blurb: "Know what’s working with friendly dashboards.",
-    bullets: ["Engagement metrics", "Sales summaries", "Exports & APIs"],
-    icon: Icons.Chart,
-    category: "commerce",
-  },
-];
+function iconFor(name?: string | null): React.ReactNode {
+  if (!name) return null;
+  return (Icons as any)[name] ?? (
+    <svg viewBox="0 0 24 24" className="ftr-ic" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+    </svg>
+  );
+}
 
 /* -----------------------------
    Helpers
@@ -160,34 +94,96 @@ function useTilt() {
   return ref;
 }
 
-const CATS = [
-  { key: "all", label: "All" },
-  { key: "platform", label: "Platform" },
+/* -----------------------------
+   Categories (fixed + dynamic)
+------------------------------ */
+
+type Cat = { key: string; label: string };
+
+const DEFAULT_CATS = [
+  { key: "all",       label: "All" },
+  { key: "platform",  label: "Platform" },
   { key: "community", label: "Community" },
-  { key: "commerce", label: "Commerce" },
+  { key: "commerce",  label: "Commerce" },
 ] as const;
 
-type CatKey = (typeof CATS)[number]["key"];
+type KnownCatKey = (typeof DEFAULT_CATS)[number]["key"];
 
 /* -----------------------------
-   Main Component
+   Safe fallback so hooks are unconditional
 ------------------------------ */
-export default function FeaturesSection({ theme }: { theme: any}) {
-  const [active, setActive] = useState<CatKey>("all");
-  const items = useMemo(
-    () => FEATURES.filter(f => active === "all" ? true : f.category === active),
-    [active]
-  );
+const EMPTY_FEATURES: FeaturesSectionType = {
+  title: "",
+  subtitle: "",
+  getStarted: "",
+  viewDoc: "",
+  learnMoreCta: "Learn more",
+  items: [],
+};
+
+/* -----------------------------
+   Main Component (fetch + render)
+------------------------------ */
+export default function FeaturesSection({
+  theme = "light",
+}: {
+  theme: any;
+}) {
+  const [content, setContent] = useState<LandingContent | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchLandingContent("en")
+      .then(setContent)
+      .catch((e) => setError(e?.message ?? "Failed to load content"));
+  }, []);
+
+  // Always define `section` so hooks below are never conditional
+  const section: FeaturesSectionType = (content?.features ?? EMPTY_FEATURES);
+
+  // Compute categories actually present in the JSON (plus "All").
+  const cats: Cat[] = useMemo(() => {
+    const present = Array.from(
+      new Set(section.items.map((i) => (i.category ?? "").toString()))
+    ).filter(Boolean) as string[];
+
+    const mapped: Cat[] = (DEFAULT_CATS as readonly Cat[]).filter((c) =>
+      present.includes(c.key)
+    ) as Cat[];
+
+    const extras: Cat[] = present
+      .filter((p) => !mapped.some((m) => m.key === p))
+      .map((p) => ({
+        key: p,
+        label: p.replace(/^./, (x) => x.toUpperCase()),
+      }));
+
+    return [{ key: "all", label: "All" }, ...mapped, ...extras];
+  }, [section.items]);
+
+  // Allow either known or custom categories (string).
+  const [active, setActive] = useState<KnownCatKey | string>("all");
+
+  const items = useMemo(() => {
+    return section.items.filter((f) =>
+      active === "all" ? true : (f.category ?? "").toString() === active
+    );
+  }, [active, section.items]);
 
   return (
-    <section className={`ftr-wrap ${theme === 'dark' ? 'f--dark' : 'f--light'}`}>
+    <section className={`ftr-wrap ${theme === "dark" ? "f--dark" : "f--light"}`}>
       <div className="ftr-bg" aria-hidden="true" />
+
+      {/* Top messages without conditional hook calls */}
+      {error && <p className="ftr-error">Error: {error}</p>}
+      {!error && !content && <p className="ftr-loading">Loading features…</p>}
+
       <header className="ftr-head">
-        <h2 id="ftr-title" className="ftr-title">Features that do the heavy lifting</h2>
-        <p className="ftr-subtitle">Thoughtful defaults, powerful options — ready for real people and real work.</p>
+        <h2 id="ftr-title" className="ftr-title">{section.title || "Features"}</h2>
+        <p className="ftr-subtitle">{section.subtitle}</p>
 
         <div className="ftr-pills" role="tablist" aria-label="Feature categories">
-          {CATS.map(c => (
+          {cats.map((c) => (
             <button
               key={c.key}
               role="tab"
@@ -203,22 +199,43 @@ export default function FeaturesSection({ theme }: { theme: any}) {
 
       <div className="ftr-grid">
         {items.map((f, i) => (
-          <FeatureCard key={f.key} f={f} idx={i} />
+          <FeatureCard
+            key={f.key}
+            f={f}
+            idx={i}
+            learnMoreLabel={section.learnMoreCta}
+          />
         ))}
       </div>
 
       <div className="ftr-cta">
-        <a href="#get-started" className="ftr-btn ftr-btn--primary">Get Started</a>
-        <a href="#docs" className="ftr-btn ftr-btn--ghost">View Docs</a>
+        {section.getStarted && (
+          <a href="#get-started" className="ftr-btn ftr-btn--primary">
+            {section.getStarted}
+          </a>
+        )}
+        {section.viewDoc && (
+          <a href="#docs" className="ftr-btn ftr-btn--ghost">
+            {section.viewDoc}
+          </a>
+        )}
       </div>
     </section>
   );
 }
 
 /* -----------------------------
-   Card
+   Card (binds icon/badge/bullets)
 ------------------------------ */
-function FeatureCard({ f, idx }: { f: Feature; idx: number }) {
+function FeatureCard({
+  f,
+  idx,
+  learnMoreLabel,
+}: {
+  f: FeatureItem;
+  idx: number;
+  learnMoreLabel?: string;
+}) {
   const tiltRef = useTilt();
 
   return (
@@ -234,13 +251,17 @@ function FeatureCard({ f, idx }: { f: Feature; idx: number }) {
 
       <div className="ftr-card__top">
         {f.badge && <span className="ftr-badge">{f.badge}</span>}
-        <div className="ftr-icon" aria-hidden="true">{f.icon}</div>
+        <div className="ftr-icon" aria-hidden="true">
+          {iconFor(f.icon as any)}
+        </div>
       </div>
 
-      <h3 id={`ftr-${f.key}-title`} className="ftr-card__title">{f.title}</h3>
+      <h3 id={`ftr-${f.key}-title`} className="ftr-card__title">
+        {f.title}
+      </h3>
       <p className="ftr-card__blurb">{f.blurb}</p>
 
-      {f.bullets && (
+      {f.bullets && f.bullets.length > 0 && (
         <ul className="ftr-list">
           {f.bullets.map((b, i) => (
             <li key={i} className="ftr-li">
@@ -254,9 +275,13 @@ function FeatureCard({ f, idx }: { f: Feature; idx: number }) {
       )}
 
       <div className="ftr-card__footer">
-        {f.href ? (
-          <a className="ftr-btn ftr-btn--mini" href={f.href}>Learn more</a>
-        ) : <span className="ftr-spacer" />}
+        {(f as any).href ? (
+          <a className="ftr-btn ftr-btn--mini" href={(f as any).href}>
+            {learnMoreLabel || "Learn more"}
+          </a>
+        ) : (
+          <span className="ftr-spacer" />
+        )}
       </div>
     </article>
   );

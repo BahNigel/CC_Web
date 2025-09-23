@@ -1,0 +1,129 @@
+/* src/pages/About/components/CultureValues/styles/cultureValues.css */
+
+/* ---- Local fallbacks; your global theme vars will override these ---- */
+:root {
+  --indigo: #6366f1; /* indigo-500 */
+  --sky:    #38bdf8; /* sky-400   */
+  --cyan:   #22d3ee; /* cyan-400  */
+  --blue:   #60a5fa; /* blue-400  */
+
+  /* Light theme defaults */
+  --text: #0f172a;        /* slate-900 */
+  --muted: #475569;       /* slate-600 */
+  --border: rgba(2,6,23,.12);
+  --card: #ffffff;
+  --card-hover: #f8fafc;
+}
+
+[data-theme="dark"] {
+  --text: #ffffff;
+  --muted: rgba(255,255,255,.78);
+  --border: rgba(148,163,184,.18);
+  --card: rgba(17,24,39,.85);      /* dark glass */
+  --card-hover: rgba(30,41,59,.90);
+}
+
+/* ---- Wrapper: max width + side padding ---- */
+.wrap {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  padding-inline: clamp(12px, 4vw, 24px); /* side padding from page edges */
+}
+
+/* ---- Heading ---- */
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 .75rem;
+  color: var(--text);
+}
+
+/* ---- Grid of value cards ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(12px, 2.5vw, 16px);
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(12px, 2.2vw, 16px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 0 var(--border) inset,
+    0 8px 22px rgba(0,0,0,.06);
+  transition: transform .2s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+
+/* Gradient ring (mask trick) */
+.card::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan), var(--sky), var(--indigo));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: .48;
+  transition: opacity .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  background: var(--card-hover);
+  border-color: color-mix(in srgb, var(--indigo) 30%, var(--border) 70%);
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.10),
+    0 0 18px color-mix(in srgb, var(--sky) 18%, transparent);
+}
+.card:hover::before { opacity: .9; }
+
+/* ---- Card content ---- */
+.key {
+  margin: 0 0 4px 0;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+}
+
+.desc {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ---- Footer note ---- */
+.footerNote {
+  margin-top: .9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: .75rem .85rem;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.footerNote:hover {
+  border-color: color-mix(in srgb, var(--cyan) 35%, var(--border) 65%);
+  background: color-mix(in srgb, var(--card) 96%, var(--cyan) 4%);
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+}
+
+/* ---- Responsiveness ---- */
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .footerNote { transition: none; }
+}

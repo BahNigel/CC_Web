@@ -1,0 +1,44 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "Community",
+    "a11y": { "quickNav": "Jump to community sections" }
+  },
+  "stats": [
+    { "value": "8k+", "label": "Members" },
+    { "value": "120+", "label": "Open-source PRs/month" },
+    { "value": "40+", "label": "Active mentors" }
+  ],
+  "channels": [
+    { "label": "#announcements", "href": "/community/channels/announcements", "desc": "Official updates" },
+    { "label": "#engineering",   "href": "/community/channels/engineering",   "desc": "Backend • tooling • infra" },
+    { "label": "#frontend",      "href": "/community/channels/frontend",      "desc": "React • UX • accessibility" },
+    { "label": "#ml-ai",         "href": "/community/channels/ml-ai",         "desc": "Models • data • evals" },
+    { "label": "#devops",        "href": "/community/channels/devops",        "desc": "CI/CD • IaC • SRE" },
+    { "label": "#career",        "href": "/community/channels/career",        "desc": "Hiring • referrals" }
+  ],
+  "discussions": [
+    { "title": "How we debugged a flaky test in prod", "tags": ["testing", "observability"], "href": "/community/discussions/flaky-test" },
+    { "title": "Prompt guardrails that actually work", "tags": ["ml", "genai"], "href": "/community/discussions/prompt-guardrails" },
+    { "title": "API breaking changes—how we avoid them", "tags": ["api", "dx"], "href": "/community/discussions/api-breakage" }
+  ],
+  "events": [
+    { "title": "Community Office Hours", "date": "2025-10-02", "time": "16:00 UTC", "href": "/community/events/office-hours" },
+    { "title": "Open Source Sprint",     "date": "2025-10-12", "time": "14:00 UTC", "href": "/community/events/oss-sprint" },
+    { "title": "ML Reading Group: RLHF", "date": "2025-10-20", "time": "18:00 UTC", "href": "/community/events/reading-rlhf" }
+  ],
+  "ambassadors": [
+    { "name": "A. Mensah", "role": "Africa Lead", "avatar": "https://i.pravatar.cc/160?img=12", "href": "/community/ambassadors/mensah" },
+    { "name": "N. Bah",    "role": "Engineering", "avatar": "https://i.pravatar.cc/160?img=15", "href": "/community/ambassadors/bah" },
+    { "name": "M. Chen",   "role": "SRE/DevOps",  "avatar": "https://i.pravatar.cc/160?img=8",  "href": "/community/ambassadors/chen" }
+  ],
+  "repos": [
+    { "name": "community-templates", "desc": "Issue/PR templates + labels", "href": "https://example.com/repo/community-templates" },
+    { "name": "oss-starter-fastapi", "desc": "Starter kit with CI, lint, tests", "href": "https://example.com/repo/oss-starter-fastapi" },
+    { "name": "ml-evals-kit",        "desc": "Eval harness + guardrails", "href": "https://example.com/repo/ml-evals-kit" }
+  ],
+  "newsletter": {
+    "placeholder": "you@company.com",
+    "ctaLabel": "Join"
+  }
+}

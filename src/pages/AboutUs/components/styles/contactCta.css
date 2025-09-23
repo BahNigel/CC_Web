@@ -1,0 +1,19 @@
+/* src/pages/About/components/ContactCTA/contactCta.module.css */
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+.text { color: var(--muted); }
+.row {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.link {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+}
+.link:hover { border-color: color-mix(in oklab, var(--accent), var(--border) 65%); }

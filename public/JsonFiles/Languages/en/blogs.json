@@ -1,0 +1,70 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "Blog",
+    "a11y": { "quickNav": "Jump to blog sections" }
+  },
+  "featured": [
+    {
+      "title": "Shipping Reliability: The Playbook",
+      "excerpt": "A practical guide to small, safe releases you can ship every week.",
+      "date": "2025-09-12",
+      "readingTime": "7 min",
+      "href": "/blog/shipping-reliability-playbook",
+      "cover": "/media/blogs/reliability.jpg",
+      "author": { "name": "N. Bah", "avatar": "https://i.pravatar.cc/80?img=15", "href": "/authors/nbah" },
+      "tags": ["engineering", "devops"],
+      "category": "Engineering"
+    }
+  ],
+  "categories": [
+    { "label": "All", "href": "/blog" },
+    { "label": "Engineering", "href": "/blog/engineering" },
+    { "label": "Product", "href": "/blog/product" },
+    { "label": "Design", "href": "/blog/design" },
+    { "label": "ML/AI", "href": "/blog/ml-ai" },
+    { "label": "Company", "href": "/blog/company" }
+  ],
+  "tags": [
+    "observability", "security", "devops", "api", "design-systems", "ml", "genai", "product"
+  ],
+  "posts": [
+    {
+      "title": "Observability That Matters",
+      "excerpt": "From noisy dashboards to signals you can act on.",
+      "date": "2025-09-08",
+      "readingTime": "6 min",
+      "href": "/blog/observability-that-matters",
+      "cover": "/media/blogs/observability.jpg",
+      "author": { "name": "M. Chen", "avatar": "https://i.pravatar.cc/80?img=8", "href": "/authors/mchen" },
+      "tags": ["observability", "devops"],
+      "category": "Engineering"
+    },
+    {
+      "title": "Prompt Guardrails That Actually Work",
+      "excerpt": "Reduce hallucinations and keep outputs safe without crushing creativity.",
+      "date": "2025-08-29",
+      "readingTime": "8 min",
+      "href": "/blog/prompt-guardrails",
+      "cover": "/media/blogs/guardrails.jpg",
+      "author": { "name": "A. Mensah", "avatar": "https://i.pravatar.cc/80?img=12", "href": "/authors/amensah" },
+      "tags": ["ml", "genai"],
+      "category": "ML/AI"
+    },
+    {
+      "title": "Designing for Clarity Under Pressure",
+      "excerpt": "Interfaces that keep teams calm during incidents.",
+      "date": "2025-08-20",
+      "readingTime": "5 min",
+      "href": "/blog/designing-for-clarity",
+      "cover": "/media/blogs/clarity.jpg",
+      "author": { "name": "L. Kamga", "avatar": "https://i.pravatar.cc/80?img=32", "href": "/authors/lkamga" },
+      "tags": ["design-systems"],
+      "category": "Design"
+    }
+  ],
+  "newsletter": {
+    "placeholder": "you@company.com",
+    "ctaLabel": "Subscribe"
+  }
+}

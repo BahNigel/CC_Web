@@ -1,0 +1,71 @@
+{
+  "meta": { "version": 1 },
+  "item": {
+    "id": "g1",
+    "type": "good",
+    "title": "Ultrabook 14” — 16GB / 512GB",
+    "desc": "Lightweight, long battery, great keyboard. Perfect dev machine.",
+    "images": ["/media/market/laptop.jpg", "/media/market/laptop-2.jpg", "/media/market/laptop-3.jpg"],
+    "category": "Laptops",
+    "tags": ["new", "delivery", "verified"],
+    "price": 899,
+    "currency": "USD",
+    "condition": "new",
+    "stock": 8,
+    "delivery": "Nationwide",
+    "rating": 4.7,
+    "reviews": 120,
+    "location": "Douala",
+    "distanceKm": 4.2,
+    "createdAt": "2025-09-15T09:00:00Z",
+    "verified": true
+  },
+  "seller": {
+    "id": "s_cc",
+    "name": "CC Store",
+    "avatar": "https://i.pravatar.cc/120?img=49",
+    "type": "business",
+    "rating": 4.8,
+    "location": "Central",
+    "verified": true
+  },
+  "contact": {
+    "email": "sales@example.com",
+    "phone": "+237600000000",
+    "whatsapp": "+237600000000",
+    "website": "https://example.com/cc-store"
+  },
+  "specs": [
+    { "k": "CPU", "v": "Intel i7-1260P" },
+    { "k": "RAM", "v": "16GB LPDDR5" },
+    { "k": "Storage", "v": "512GB NVMe" },
+    { "k": "Display", "v": "14” 1920×1200 (IPS)" },
+    { "k": "Weight", "v": "1.2 kg" }
+  ],
+  "faqs": [
+    { "q": "Is delivery included?", "a": "Delivery is free within Douala; nationwide courier extra." },
+    { "q": "Warranty?", "a": "1-year limited hardware warranty." }
+  ],
+  "recommended": [
+    {
+      "id": "g2",
+      "type": "good",
+      "title": "Mechanical Keyboard (Refurb)",
+      "image": "/media/market/keyboard.jpg",
+      "price": 79,
+      "currency": "USD",
+      "rating": 4.4,
+      "reviews": 54
+    },
+    {
+      "id": "s1",
+      "type": "service",
+      "title": "Product Design Sprint (1 week)",
+      "image": "/media/market/design-sprint.jpg",
+      "hourlyRate": 85,
+      "currency": "USD",
+      "rating": 4.9,
+      "reviews": 73
+    }
+  ]
+}

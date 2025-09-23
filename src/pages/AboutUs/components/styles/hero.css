@@ -1,0 +1,170 @@
+/* src/pages/About/components/Hero/styles/hero.css */
+
+/* ===== Palette defaults: Light theme ===== */
+:root {
+  --indigo: #6366f1;
+  --sky:    #38bdf8;
+  --cyan:   #22d3ee;
+  --blue:   #60a5fa;
+
+  /* Light theme defaults */
+  --text: #000000;
+  --muted: #475569; /* slate-600 */
+  --border: rgba(0,0,0,0.12);
+  --card: #ffffff;
+  --card-hover: #f8fafc;
+  --ring: rgba(37,117,252,0.25);
+  --shadow-a: rgba(0,0,0,0.08);
+  --shadow-b: rgba(0,0,0,0.12);
+  --accent-border: color-mix(in srgb, var(--indigo) 50%, var(--sky) 50%);
+}
+
+/* ===== Dark theme overrides ===== */
+[data-theme='dark'] {
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.75);
+  --border: rgba(255,255,255,0.15);
+  --card: rgba(17,24,39,0.85);       /* dark glass panel (slate-900 bg with opacity) */
+  --card-hover: rgba(30,41,59,0.9);  /* slightly lighter on hover */
+  --shadow-a: rgba(0,0,0,0.45);
+  --shadow-b: rgba(0,0,0,0.55);
+  --ring: rgba(99,102,241,0.45);     /* indigo glow */
+  --accent-border: color-mix(in srgb, var(--blue) 50%, var(--cyan) 50%);
+}
+
+/* ===== Layout ===== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.08));
+  border-bottom: 1px solid var(--border);
+  overflow: clip;
+}
+
+.inner {
+  width: min(1200px, 96%);
+  text-align: center;
+}
+
+/* ===== Typography ===== */
+.title {
+  font-size: clamp(2.25rem, 5.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text);
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.15);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 0.8rem;
+  max-width: 65ch;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.7vw, 1.05rem);
+}
+
+/* ===== Cards ===== */
+.cards {
+  margin-top: 2.1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 180ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, outline-offset 120ms ease;
+  outline: 0 solid transparent;
+  box-shadow: 0 8px 24px var(--shadow-a);
+  position: relative;
+}
+
+.cardBody { text-align: left; }
+
+.cardLabel {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cardDesc {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.chev {
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+/* Hover / Focus */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--accent-border);
+    background: var(--card-hover);
+    box-shadow:
+      0 8px 24px var(--shadow-a),
+      0 0 20px var(--ring);
+  }
+  .card:hover .chev {
+    transform: translateX(2px);
+    opacity: 1;
+  }
+}
+
+.card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px var(--shadow-b);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--accent-border);
+  outline-offset: 2px;
+  border-color: var(--accent-border);
+}
+
+/* Decorative mesh */
+.mesh {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 60%;
+  z-index: -1;
+  transform: translateZ(0);
+  background:
+    radial-gradient(40% 50% at 15% 10%, var(--indigo) 20%, transparent 60%),
+    radial-gradient(35% 45% at 85% 15%, var(--sky) 20%, transparent 60%),
+    radial-gradient(60% 60% at 50% 5%, var(--cyan) 20%, transparent 70%);
+  filter: blur(40px) saturate(120%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Small screens */
+@media (max-width: 420px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* Motion reduction */
+@media (prefers-reduced-motion: reduce) {
+  .card, .chev { transition: none; }
+}

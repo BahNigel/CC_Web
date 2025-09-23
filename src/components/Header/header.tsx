@@ -5,38 +5,19 @@ import {
   Menu,
   X,
   ChevronDown,
-  Search,
+  Search as SearchIcon,
   Sun,
   Moon,
-  Rocket,
   Bell,
   Globe,
   User
 } from "lucide-react";
 
-// Example NAV structure (can be overridden via props)
-const DEFAULT_NAV = [
-  {
-    label: "Products",
-    href: "#",
-    children: [
-      { label: "AI Suite", desc: "NLP, Vision, Agents", href: "#" },
-      { label: "Data Cloud", desc: "Warehouse & Lakehouse", href: "#" },
-      { label: "Edge", desc: "IoT & Realtime", href: "#" },
-    ],
-  },
-  {
-    label: "Solutions",
-    href: "#",
-    children: [
-      { label: "FinTech", desc: "Risk & compliance", href: "#" },
-      { label: "Healthcare", desc: "Diagnostics & RWD", href: "#" },
-      { label: "Education", desc: "Adaptive learning", href: "#" },
-    ],
-  },
-  { label: "Docs", href: "#docs" },
-  { label: "Pricing", href: "#pricing" },
-];
+import {
+  type HeaderContent,
+  type HeaderNavItem,
+  fetchHeaderContent,
+} from "../../lib/headerContent"; // ⬅️ adjust path if needed
 
 function useScrollShadow(threshold = 8) {
   const [scrolled, setScrolled] = useState(false);
@@ -64,31 +45,11 @@ function useThemeGate(initial = "dark") {
   return { mounted, theme, toggle };
 }
 
-const Brand = () => (
-  <a
-    href="#"
-    aria-label="Homepage"
-    style={{ textDecoration: "none" }}
-    className="relative inline-flex items-center gap-2 font-semibold text-lg"
-  >
-    <span className="grid place-content-center size-8 rounded-xl bg-gradient-to-tr text-white shadow-custom-blue">
-      CC
-    </span>
-    <span className="tracking-tight">
-      Christian<span className="text-sky-400">Community</span>
-    </span>
-  </a>
-);
-
 // click-outside util
 interface ClickOutsideHandler {
   (event: MouseEvent | TouchEvent): void;
 }
-
-interface RefObject<T> {
-  current: T | null;
-}
-
+interface RefObject<T> { current: T | null; }
 function useOnClickOutside<T extends HTMLElement>(
   ref: RefObject<T>,
   handler: ClickOutsideHandler
@@ -110,22 +71,44 @@ function useOnClickOutside<T extends HTMLElement>(
 interface HeaderProps {
   theme?: string;
   onToggleTheme?: () => void;
-  nav?: typeof DEFAULT_NAV;
+  /** Optional override; if omitted, uses JSON nav */
+  nav?: HeaderNavItem[];
   onSearch?: (query: string) => void;
-  user?: { name: string };
+  /** Optional override user name; falls back to JSON default */
+  user?: { name?: string };
+  /** Language code for loading header.json */
+  lang?: string;
 }
+
+const Brand: React.FC<{ brand: HeaderContent["brand"] }> = ({ brand }) => (
+  <a
+    href={brand.homeHref}
+    aria-label={brand.ariaHome}
+    style={{ textDecoration: "none" }}
+    className="relative inline-flex items-center gap-2 font-semibold text-lg"
+  >
+    <span className="grid place-content-center size-8 rounded-xl bg-gradient-to-tr text-white shadow-custom-blue">
+      {brand.abbr}
+    </span>
+    <span className="tracking-tight">
+      {brand.nameMain}
+      <span className="text-sky-400">{brand.nameAccent}</span>
+    </span>
+  </a>
+);
 
 export default function Header({
   theme: themeProp,
   onToggleTheme,
-  nav = DEFAULT_NAV,
+  nav: navOverride,
   onSearch,
-  user = { name: "Guest" },
+  user,
+  lang = "en",
 }: HeaderProps) {
   const prefersReducedMotion = useReducedMotion();
   const scrolled = useScrollShadow(4);
 
-  const { mounted, theme, toggle } = useThemeGate("dark");
+  const { theme, toggle } = useThemeGate("dark");
   const effectiveTheme = themeProp || theme;
   const toggleTheme = onToggleTheme || toggle;
 
@@ -136,6 +119,29 @@ export default function Header({
   const drawerRef = useRef<HTMLDivElement | null>(null);
   useOnClickOutside(drawerRef, () => setMobileOpen(false));
 
+  // Load header content
+  const [content, setContent] = useState<HeaderContent | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const data = await fetchHeaderContent(lang);
+        if (!mounted) return;
+        setContent(data);
+        setErr(null);
+      } catch (e: any) {
+        if (!mounted) return;
+        setErr(e?.message || "Failed to load header");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+    return () => { mounted = false; };
+  }, [lang]);
+
   // Focus trap for mobile drawer
   useEffect(() => {
     if (!mobileOpen) return;
@@ -144,31 +150,26 @@ export default function Header({
     const focusable = drawer.querySelectorAll(
       'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
     );
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    interface FocusableElements extends NodeListOf<HTMLElement> {}
+    const first = focusable[0] as HTMLElement | undefined;
+    const last = focusable[focusable.length - 1] as HTMLElement | undefined;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
       if (e.key !== "Tab") return;
       if (focusable.length === 0) return;
       if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        (last as HTMLElement | undefined)?.focus();
+        e.preventDefault(); last?.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        (first as HTMLElement | undefined)?.focus();
+        e.preventDefault(); first?.focus();
       }
     };
     drawer.addEventListener("keydown", onKeyDown);
-    (first as HTMLElement | undefined)?.focus();
+    first?.focus();
     return () => drawer.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
   interface NavKeyDownEvent extends React.KeyboardEvent<HTMLAnchorElement> {}
-
   type NavKeyDownHandler = (e: NavKeyDownEvent) => void;
-
   const onNavKeyDown = (i: number): NavKeyDownHandler => (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -187,6 +188,31 @@ export default function Header({
     },
   };
 
+  // Fallbacks while loading/error
+  const brand = content?.brand ?? {
+    homeHref: "#",
+    abbr: "CC",
+    nameMain: "Christian",
+    nameAccent: "Community",
+    ariaHome: "Homepage",
+  };
+  const a11y = content?.a11y ?? { skipToContent: "Skip to content", primaryNav: "Primary" };
+  const search = content?.search ?? {
+    placeholder: "Search…",
+    toggleAria: "Toggle search",
+    inputAria: "Search site",
+  };
+  const locale = content?.locale ?? { code: "EN", ariaLabel: "Change language" };
+  const notifications = content?.notifications ?? { ariaLabel: "Notifications" };
+  const themeMeta = content?.theme ?? { ariaLabel: "Toggle theme", srToggle: "Toggle theme" };
+  const userMeta = content?.user ?? { ariaLabel: "Account menu", defaultName: "Guest" };
+  const cta = content?.cta ?? { label: "Get Started", href: "#get-started" };
+  const mobileMeta = content?.mobile ?? { openMenuAria: "Open menu", closeMenuAria: "Close menu" };
+
+  const nav: HeaderNavItem[] = navOverride ?? content?.nav ?? [];
+
+  const userName = user?.name ?? userMeta.defaultName;
+
   return (
     <div
       className={`sticky top-0 z-50 ${effectiveTheme === "dark" ? "dark" : ""}`}
@@ -197,7 +223,7 @@ export default function Header({
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-neutral-900 focus:px-3 focus:py-2 focus:text-white"
       >
-        Skip to content
+        {a11y.skipToContent}
       </a>
 
       {/* Glow bar */}
@@ -218,18 +244,18 @@ export default function Header({
               <button
                 className="sm:hidden grid place-content-center rounded-xl border border-neutral-200/60 dark:border-neutral-700/60 p-2"
                 onClick={() => setMobileOpen(true)}
-                aria-label="Open menu"
+                aria-label={mobileMeta.openMenuAria}
                 aria-controls="mobile-drawer"
                 aria-expanded={mobileOpen}
                 data-testid="open-mobile"
               >
                 <Menu className="size-5" />
               </button>
-              <Brand />
+              <Brand brand={brand} />
             </div>
 
             {/* Center: primary nav */}
-            <nav className="hidden sm:flex items-center gap-1" role="navigation" aria-label="Primary">
+            <nav className="hidden sm:flex items-center gap-1" role="navigation" aria-label={a11y.primaryNav}>
               {nav.map((item, i) => (
                 <div
                   key={item.label}
@@ -271,7 +297,11 @@ export default function Header({
                             className="block rounded-xl p-3 hover:bg-neutral-100/60 dark:hover:bg-neutral-800/60"
                           >
                             <div className="text-sm font-semibold">{c.label}</div>
-                            <div className="text-xs text-neutral-600 dark:text-neutral-400">{c.desc}</div>
+                            {c.desc && (
+                              <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                                {c.desc}
+                              </div>
+                            )}
                           </a>
                         ))}
                       </motion.div>
@@ -305,7 +335,8 @@ export default function Header({
                         name="query"
                         type="search"
                         autoComplete="off"
-                        placeholder="Search docs, API, anything…"
+                        placeholder={search.placeholder}
+                        aria-label={search.inputAria}
                         className="w-full rounded-xl border border-neutral-200/70 bg-white/70 px-3 py-2 text-sm shadow-sm outline-none placeholder:text-neutral-400 focus:ring-2 focus:ring-sky-400/50 dark:border-neutral-700/70 dark:bg-neutral-900/70"
                       />
                     </motion.form>
@@ -314,24 +345,24 @@ export default function Header({
                 <button
                   onClick={() => setShowSearch((s) => !s)}
                   className="absolute right-0 top-1/2 -translate-y-1/2 grid place-content-center rounded-lg p-2 hover:bg-neutral-100/60 dark:hover:bg-neutral-800/60"
-                  aria-label="Toggle search"
+                  aria-label={search.toggleAria}
                 >
-                  <Search className="size-4" />
+                  <SearchIcon className="size-4" />
                 </button>
               </div>
 
-              {/* Locale switcher (stub) */}
+              {/* Locale switcher (display code only) */}
               <button
                 className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-neutral-200/60 bg-white/60 px-2.5 py-2 text-xs shadow-sm hover:bg-neutral-100/60 dark:border-neutral-700/60 dark:bg-neutral-900/60 dark:hover:bg-neutral-800/60"
-                aria-label="Change language"
+                aria-label={locale.ariaLabel}
               >
-                <Globe className="size-4" /> EN
+                <Globe className="size-4" /> {locale.code}
               </button>
 
-              {/* Notifications (stub) */}
+              {/* Notifications */}
               <button
                 className="hidden sm:grid place-content-center rounded-xl border border-neutral-200/60 bg-white/60 p-2 shadow-sm hover:bg-neutral-100/60 dark:border-neutral-700/60 dark:bg-neutral-900/60 dark:hover:bg-neutral-800/60"
-                aria-label="Notifications"
+                aria-label={notifications.ariaLabel}
               >
                 <Bell className="size-4" />
               </button>
@@ -340,29 +371,29 @@ export default function Header({
               <button
                 onClick={toggleTheme}
                 className="grid place-content-center rounded-xl border border-neutral-200/60 bg-white/60 p-2 shadow-sm hover:bg-neutral-100/60 dark:border-neutral-700/60 dark:bg-neutral-900/60 dark:hover:bg-neutral-800/60"
-                aria-label="Toggle theme"
+                aria-label={themeMeta.ariaLabel}
                 data-testid="toggle-theme"
               >
-                <span className="sr-only">Toggle theme</span>
+                <span className="sr-only">{themeMeta.srToggle}</span>
                 <Sun className="size-4 block dark:hidden" />
                 <Moon className="size-4 hidden dark:block" />
               </button>
 
-              {/* User menu (stub) */}
+              {/* User menu */}
               <button
                 className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-neutral-200/60 bg-white/60 px-3 py-2 text-sm shadow-sm hover:bg-neutral-100/60 dark:border-neutral-700/60 dark:bg-neutral-900/60 dark:hover:bg-neutral-800/60"
-                aria-label="Account menu"
+                aria-label={userMeta.ariaLabel}
               >
                 <User className="size-4" />
-                <span className="max-w-[10ch] truncate">{user?.name}</span>
+                <span className="max-w-[10ch] truncate">{userName}</span>
               </button>
 
               {/* CTA */}
               <a
-                href="#get-started"
+                href={cta.href}
                 className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr px-4 py-2 text-sm font-semibold text-white shadow-custom hover:brightness-110"
               >
-                Get Started
+                {cta.label}
               </a>
             </div>
           </div>
@@ -383,11 +414,11 @@ export default function Header({
             >
               <div ref={drawerRef} className="h-full flex flex-col" data-testid="mobile-drawer">
                 <div className="flex items-center justify-between p-4">
-                  <Brand />
+                  <Brand brand={brand} />
                   <button
                     className="rounded-xl border border-neutral-200/60 p-2 dark:border-neutral-700/60"
                     onClick={() => setMobileOpen(false)}
-                    aria-label="Close menu"
+                    aria-label={mobileMeta.closeMenuAria}
                   >
                     <X className="size-5" />
                   </button>

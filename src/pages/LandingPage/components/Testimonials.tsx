@@ -1,75 +1,25 @@
+// src/pages/LandingPage/components/Testimonials.tsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./styles/Testimonials.css";
-
-type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  avatar?: string;   // URL
-  org?: string;
-  orgLogo?: string;  // URL
-  rating?: number;   // 0..5 (supports halves)
-};
+import {
+  fetchLandingContent,
+  fetchGeneral,
+  type General,
+  type LandingContent,
+  type TestimonialItem,
+} from "../../../lib/landingContent";
 
 type Props = {
+  /** Optional overrides. If omitted, values come from JSON (testimonialSection). */
   title?: string;
   subtitle?: string;
-  items?: Testimonial[];
+  items?: TestimonialItem[];
   autoplayMs?: number; // e.g. 4500 for mobile auto-advance
   showMarquee?: boolean;
-  theme?: any;
+  theme: any;
 };
 
-const DEFAULT_ITEMS: Testimonial[] = [
-  {
-    quote:
-      "This platform helped our community grow in faith and knowledge—interactive lessons, caring mentors, and real impact.",
-    name: "Grace N.",
-    role: "Community Lead, Hope Fellowship",
-    avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&q=80",
-    org: "Hope Fellowship",
-    orgLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
-    rating: 5
-  },
-  {
-    quote:
-      "The health resources are practical and compassionate. We’ve seen tangible improvements in wellness across our group.",
-    name: "Dr. Samuel A.",
-    role: "Medical Volunteer",
-    avatar:
-      "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=256&q=80",
-    org: "FaithCare",
-    orgLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
-    rating: 5
-  },
-  {
-    quote:
-      "Financial coaching was a game changer—clear, ethical guidance that respected our values and built confidence.",
-    name: "Marisol R.",
-    role: "Entrepreneur",
-    avatar:
-      "https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=256&q=80",
-    org: "Marketplace Network",
-    orgLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
-    rating: 4.5
-  },
-  {
-    quote:
-      "I found real fellowship here. The social features make it easy to connect, encourage, and grow together.",
-    name: "David K.",
-    role: "Youth Mentor",
-    avatar:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&q=80",
-    org: "City Youth",
-    orgLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
-    rating: 5
-  }
-];
+const DEFAULT_ITEMS: TestimonialItem[] = [];
 
 /* ---------------- Stars (supports halves) ---------------- */
 function Stars({ value = 5, idSeed = "s" }: { value?: number; idSeed?: string }) {
@@ -99,11 +49,7 @@ function Stars({ value = 5, idSeed = "s" }: { value?: number; idSeed?: string })
             </defs>
             <path
               d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"
-              style={
-                showHalf
-                  ? { fill: `url(#${gradId})`, stroke: "currentColor" }
-                  : undefined
-              }
+              style={showHalf ? { fill: `url(#${gradId})`, stroke: "currentColor" } : undefined}
             />
           </svg>
         );
@@ -113,7 +59,7 @@ function Stars({ value = 5, idSeed = "s" }: { value?: number; idSeed?: string })
 }
 
 /* ---------------- Individual Card ---------------- */
-function Card({ t, idx }: { t: Testimonial; idx: number }) {
+function Card({ t, idx }: { t: TestimonialItem; idx: number }) {
   const seed = `${t.name?.slice(0, 2) || "id"}-${idx}`;
   return (
     <figure className="t-card" tabIndex={0}>
@@ -181,25 +127,52 @@ function scrollToIndex(
 
 /* ---------------- Main Component ---------------- */
 export default function Testimonials({
-  title = "What our community is saying",
-  subtitle = "Real stories across faith, education, health, finance, and social life.",
-  items = DEFAULT_ITEMS,
+  title: titleOverride,
+  subtitle: subtitleOverride,
+  items: itemsOverride,
   autoplayMs = 4500,
   showMarquee = true,
-  theme = "dark"
+  theme,
 }: Props) {
+  const [content, setContent] = useState<LandingContent | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [ui, setUI] = useState<General | null>(null);
+
+  useEffect(() => {
+    fetchLandingContent("en")
+      .then(setContent)
+      .catch((e) => setErr(e.message));
+    fetchGeneral("en")
+      .then(setUI)
+      .catch((e) => setErr(e.message));
+  }, []);
+
+  const section = content?.testimonialSection;
+  const items = useMemo<TestimonialItem[]>(
+    () => itemsOverride ?? section?.testimonials ?? DEFAULT_ITEMS,
+    [itemsOverride, section?.testimonials]
+  );
+  const title = titleOverride ?? section?.title ?? "What our community is saying";
+  const subtitle =
+    subtitleOverride ?? section?.subtitle ?? "Real stories across faith, education, health, finance, and social life.";
+
   const containerRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const [isUserPaused, setIsUserPaused] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
 
+  // clamp index if items length changes
+  useEffect(() => {
+    setIndex((i) => (items.length ? Math.min(Math.max(0, i), items.length - 1) : 0));
+  }, [items.length]);
+
   const prefersReducedMotion = useMemo(() => {
     if (typeof window === "undefined") return false;
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
 
-  // Mobile is <=640px at first render; keep a live flag using a media query listener
+  // Mobile flag
   const [isMobile, setIsMobile] = useState(() =>
     typeof window === "undefined" ? true : window.matchMedia("(max-width: 640px)").matches
   );
@@ -211,19 +184,16 @@ export default function Testimonials({
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  // Auto-advance on mobile (scroll container horizontally; no page jump)
+  // Auto-advance on mobile
   useEffect(() => {
     if (!isMobile || !autoplayMs || prefersReducedMotion) return;
     if (isHovering || isUserPaused || isInteracting) return;
+    if (items.length === 0) return;
 
     const id = setInterval(() => {
       setIndex((prev) => {
         const next = (prev + 1) % items.length;
-        scrollToIndex(
-          containerRef.current,
-          next,
-          prefersReducedMotion ? "auto" : "smooth"
-        );
+        scrollToIndex(containerRef.current, next, prefersReducedMotion ? "auto" : "smooth");
         return next;
       });
     }, Math.max(autoplayMs, 2000));
@@ -236,12 +206,12 @@ export default function Testimonials({
     isHovering,
     isUserPaused,
     isInteracting,
-    items.length
+    items.length,
   ]);
 
   // Keyboard arrows for carousel container
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!isMobile) return;
+    if (!isMobile || items.length === 0) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
       goTo((index + 1) % items.length);
@@ -253,12 +223,9 @@ export default function Testimonials({
   };
 
   const goTo = (next: number) => {
+    if (items.length === 0) return;
     setIndex(next);
-    scrollToIndex(
-      containerRef.current,
-      next,
-      prefersReducedMotion ? "auto" : "smooth"
-    );
+    scrollToIndex(containerRef.current, next, prefersReducedMotion ? "auto" : "smooth");
   };
 
   // Basic swipe support
@@ -270,7 +237,7 @@ export default function Testimonials({
   const onTouchEnd = (e: React.TouchEvent) => {
     const start = touchStartX.current;
     setIsInteracting(false);
-    if (start == null) return;
+    if (start == null || items.length === 0) return;
     const dx = e.changedTouches[0].clientX - start;
     const threshold = 40;
     if (dx > threshold) goTo((index - 1 + items.length) % items.length);
@@ -278,15 +245,34 @@ export default function Testimonials({
     touchStartX.current = null;
   };
 
-  // ----- THEME: apply a stable theme class + data attribute for CSS variable scopes
+  // THEME
   const themeClass = theme === "dark" ? "t--dark" : "t--light";
 
+  if (err) {
+    return (
+      <section className={`t-wrap ${themeClass}`} data-theme={theme} aria-labelledby="t-title">
+        <div className="t-bg" aria-hidden="true" />
+        <header className="t-head">
+          <h2 id="t-title" className="t-title">{ui?.error}</h2>
+          <p className="t-subtitle">{err}</p>
+        </header>
+      </section>
+    );
+  }
+
+  if (!content && itemsOverride == null) {
+    return (
+      <section className={`t-wrap ${themeClass}`} data-theme={theme} aria-labelledby="t-title">
+        <div className="t-bg" aria-hidden="true" />
+        <header className="t-head">
+          <h2 id="t-title" className="t-title">{ui?.loading}</h2>
+        </header>
+      </section>
+    );
+  }
+
   return (
-    <section
-      className={`t-wrap ${themeClass}`}
-      data-theme={theme}
-      aria-labelledby="t-title"
-    >
+    <section className={`t-wrap ${themeClass}`} data-theme={theme} aria-labelledby="t-title">
       <div className="t-bg" aria-hidden="true" />
       <header className="t-head">
         <h2 id="t-title" className="t-title">{title}</h2>
@@ -299,7 +285,7 @@ export default function Testimonials({
         ref={containerRef}
         role="listbox"
         aria-label="Testimonials"
-        aria-activedescendant={`t-item-${index}`}
+        aria-activedescendant={items.length ? `t-item-${index}` : undefined}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onMouseEnter={() => setIsHovering(true)}
@@ -307,67 +293,75 @@ export default function Testimonials({
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        {items.map((t, i) => (
-          <div
-            key={i}
-            id={`t-item-${i}`}
-            role="option"
-            aria-selected={i === index}
-            className="t-snap__item"
-          >
-            <Card t={t} idx={i} />
-          </div>
-        ))}
+        {items.length === 0 ? (
+          <div className="t-snap__empty">No testimonials yet.</div>
+        ) : (
+          items.map((t, i) => (
+            <div
+              key={i}
+              id={`t-item-${i}`}
+              role="option"
+              aria-selected={i === index}
+              className="t-snap__item"
+            >
+              <Card t={t} idx={i} />
+            </div>
+          ))
+        )}
       </div>
 
       {/* Mobile controls */}
-      <div className="t-controls sm-hidden">
-        <button
-          type="button"
-          className="t-btn"
-          aria-label="Previous testimonial"
-          onClick={() => goTo((index - 1 + items.length) % items.length)}
-        >
-          ‹
-        </button>
-        <div className="t-dots" role="tablist" aria-label="Testimonials pagination">
-          {items.map((_, i) => (
-            <button
-              key={i}
-              role="tab"
-              aria-selected={i === index}
-              aria-controls={`t-item-${i}`}
-              className={`t-dot ${i === index ? "is-active" : ""}`}
-              onClick={() => goTo(i)}
-              title={`Go to testimonial ${i + 1}`}
-            >
-              <span
-                className="t-dot__progress"
-                style={{ animationDuration: `${Math.max(autoplayMs, 2000)}ms` }}
-              />
-            </button>
-          ))}
+      {items.length > 0 && (
+        <div className="t-controls sm-hidden">
+          <button
+            type="button"
+            className="t-btn"
+            aria-label="Previous testimonial"
+            onClick={() => goTo((index - 1 + items.length) % items.length)}
+          >
+            ‹
+          </button>
+          <div className="t-dots" role="tablist" aria-label="Testimonials pagination">
+            {items.map((_, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={i === index}
+                aria-controls={`t-item-${i}`}
+                className={`t-dot ${i === index ? "is-active" : ""}`}
+                onClick={() => goTo(i)}
+                title={`Go to testimonial ${i + 1}`}
+              >
+                <span
+                  className="t-dot__progress"
+                  style={{ animationDuration: `${Math.max(autoplayMs, 2000)}ms` }}
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className={`t-btn ${isUserPaused ? "is-active" : ""}`}
+            aria-pressed={isUserPaused}
+            onClick={() => setIsUserPaused((p) => !p)}
+            aria-label={isUserPaused ? "Resume autoplay" : "Pause autoplay"}
+          >
+            {isUserPaused ? "▶" : "❚❚"}
+          </button>
         </div>
-        <button
-          type="button"
-          className={`t-btn ${isUserPaused ? "is-active" : ""}`}
-          aria-pressed={isUserPaused}
-          onClick={() => setIsUserPaused((p) => !p)}
-          aria-label={isUserPaused ? "Resume autoplay" : "Pause autoplay"}
-        >
-          {isUserPaused ? "▶" : "❚❚"}
-        </button>
-      </div>
+      )}
 
       {/* Desktop grid */}
-      <div className="t-grid">
-        {items.map((t, i) => (
-          <Card key={`g-${i}`} t={t} idx={i} />
-        ))}
-      </div>
+      {items.length > 0 && (
+        <div className="t-grid">
+          {items.map((t, i) => (
+            <Card key={`g-${i}`} t={t} idx={i} />
+          ))}
+        </div>
+      )}
 
       {/* Logos marquee (optional) */}
-      {showMarquee && (
+      {showMarquee && items.length > 0 && (
         <div className="t-marquee" aria-hidden="true">
           <div className="t-marquee__track">
             {items.concat(items).map((t, i) => (

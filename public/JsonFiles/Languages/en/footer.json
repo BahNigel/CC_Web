@@ -1,0 +1,166 @@
+{
+  "brand": {
+    "abbr": "CC",
+    "nameMain": "Christian",
+    "nameAccent": "Community",
+    "href": "/",
+    "tagline": "Kingdom Impact Venture – Transforming lives through Faith, Education, Economy, and Health"
+  },
+
+  "columns": [
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About Us", "href": "/about" },
+        { "label": "Mission & Vision", "href": "/about/mission-vision" },
+        { "label": "Leadership & Governance", "href": "/about/leadership" },
+        { "label": "Organizational Structure", "href": "/about/structure" },
+        { "label": "Culture & Values", "href": "/about/culture" },
+        { "label": "Careers", "href": "/careers" },
+        { "label": "Press & Media", "href": "/press" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    },
+    {
+      "title": "Kingdom Impact Social (KIS)",
+      "links": [
+        { "label": "Overview", "href": "/kis" },
+        { "label": "Features", "href": "/kis/features" },
+        { "label": "Join Community", "href": "/kis/join" },
+        { "label": "Churches & Ministries", "href": "/kis/partners" },
+        { "label": "Premium Plans", "href": "/kis/pricing" },
+        { "label": "Community Guidelines", "href": "/kis/guidelines" }
+      ]
+    },
+    {
+      "title": "Education (KIE)",
+      "links": [
+        { "label": "Overview", "href": "/kie" },
+        { "label": "Institute of Technology", "href": "/kie/institute" },
+        { "label": "Programs & Admissions", "href": "/kie/programs" },
+        { "label": "Teacher Training College", "href": "/kie/teacher-college" },
+        { "label": "Kingdom Impact Academy", "href": "/kie/academy" },
+        { "label": "Online Learning Platform", "href": "/kie/online" },
+        { "label": "Student Resources", "href": "/kie/resources" }
+      ]
+    },
+    {
+      "title": "Market & Pay (KIM & KIP)",
+      "links": [
+        { "label": "Marketplace Overview", "href": "/kim" },
+        { "label": "Online Marketplace", "href": "/kim/online" },
+        { "label": "Physical Stores", "href": "/kim/stores" },
+        { "label": "Entrepreneurship & Vendors", "href": "/kim/vendors" },
+        { "label": "KIP Overview", "href": "/kip" },
+        { "label": "Features & Security", "href": "/kip/features" },
+        { "label": "For Churches & Ministries", "href": "/kip/churches" },
+        { "label": "For Businesses", "href": "/kip/business" },
+        { "label": "Pricing & Fees", "href": "/kip/pricing" }
+      ]
+    },
+    {
+      "title": "Health (KIH)",
+      "links": [
+        { "label": "Overview", "href": "/kih" },
+        { "label": "Lord’s Healing Center", "href": "/kih/healing" },
+        { "label": "Medical Services", "href": "/kih/services" },
+        { "label": "Membership & Subscriptions", "href": "/kih/membership" },
+        { "label": "Telehealth (Future)", "href": "/kih/telehealth" },
+        { "label": "Partnerships & Volunteers", "href": "/kih/partners" }
+      ]
+    },
+    {
+      "title": "Shekinah Global",
+      "links": [
+        { "label": "Overview", "href": "/shekinah" },
+        { "label": "Prayer Networks", "href": "/shekinah/prayer" },
+        { "label": "Evangelism & Discipleship", "href": "/shekinah/discipleship" },
+        { "label": "Events & Conferences", "href": "/shekinah/events" },
+        { "label": "Sermons & Resources", "href": "/shekinah/resources" },
+        { "label": "Volunteer & Donate", "href": "/shekinah/donate" }
+      ]
+    },
+    {
+      "title": "Resources",
+      "links": [
+        { "label": "Blog & Articles", "href": "/blog" },
+        { "label": "Documentation", "href": "/docs" },
+        { "label": "Guides & Tutorials", "href": "/guides" },
+        { "label": "Research & Whitepapers", "href": "/research" },
+        { "label": "Security & Trust Center", "href": "/security" }
+      ]
+    },
+    {
+      "title": "Community",
+      "links": [
+        { "label": "Events Calendar", "href": "/community/events" },
+        { "label": "Forums & Discussions", "href": "/community/forums" },
+        { "label": "Testimonials", "href": "/community/testimonials" },
+        { "label": "Volunteer & Careers", "href": "/community/volunteer" },
+        { "label": "Partner With Us", "href": "/community/partners" }
+      ]
+    },
+    {
+      "title": "News & Media",
+      "links": [
+        { "label": "Press Releases", "href": "/media/press" },
+        { "label": "Media Coverage", "href": "/media/coverage" },
+        { "label": "Podcasts & Interviews", "href": "/media/podcasts" },
+        { "label": "Newsletter Archive", "href": "/media/newsletter" }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        { "label": "Help Center", "href": "/support" },
+        { "label": "FAQs", "href": "/support/faqs" },
+        { "label": "Live Chat", "href": "/support/chat" },
+        { "label": "Contact Support", "href": "/support/contact" },
+        { "label": "System Status", "href": "/status" }
+      ]
+    }
+  ],
+
+  "social": {
+    "facebook": "#",
+    "twitter": "#",
+    "linkedin": "#",
+    "youtube": "#",
+    "instagram": "#"
+  },
+
+  "newsletter": {
+    "title": "Subscribe to our Newsletter",
+    "placeholder": "you@cc.org",
+    "button": "Subscribe",
+    "buttonSubmitting": "Subscribing…",
+    "ariaForm": "Newsletter subscription",
+    "inputLabel": "Email address"
+  },
+
+  "locale": {
+    "code": "EN",
+    "ariaLabel": "Change language"
+  },
+
+  "legal": {
+    "privacy": { "label": "Privacy Policy", "href": "/privacy" },
+    "terms":   { "label": "Terms of Service", "href": "/terms" },
+    "status":  { "label": "Status",  "href": "/status" },
+    "impact":  { "label": "Impact Reports", "href": "/impact" }
+  },
+
+  "copyright": {
+    "template": "© {{year}} Christian Community (CC). All rights reserved."
+  },
+
+  "backToTop": {
+    "href": "#top",
+    "label": "Back to top",
+    "ariaLabel": "Back to top"
+  },
+
+  "a11y": {
+    "social": "Social media"
+  }
+}

@@ -1,91 +1,14 @@
-import React, { useMemo, useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import "./styles/Pricing.css";
+import {
+  type LandingContent,
+  type PricingSectionContent,
+  type PricingPlan,
+  fetchLandingContent,
+} from "../../../lib/landingContent"; // ← adjust relative path if needed
 
 /* ---------------------------------
-   Types & Data
----------------------------------- */
-type Plan = {
-  id: string;
-  name: string;
-  blurb: string;
-  monthly?: number | null;     // null -> custom
-  yearly?: number | null;      // null -> custom
-  badge?: string;              // e.g., "Most Popular"
-  highlight?: boolean;         // visual emphasis
-  features: string[];
-  missing?: string[];          // shown with “–”
-  cta?: { label: string; href: string };
-};
-
-const PLANS: Plan[] = [
-  {
-    id: "free",
-    name: "Starter",
-    blurb: "Great for trying things out and small personal projects.",
-    monthly: 0,
-    yearly: 0,
-    features: [
-      "Access to counseling resources",
-      "List up to 10 products in marketplace",
-      "Community & uplifting content",
-      "Basic support (email)"
-    ],
-    missing: ["Custom branding", "Team seats", "Advanced analytics"],
-    cta: { label: "Start for Free", href: "#get-started" }
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    blurb: "For creators and small teams who need more power.",
-    monthly: 15,
-    yearly: 144, // 20% off vs. $180
-    badge: "Most Popular",
-    highlight: true,
-    features: [
-      "Everything in Starter",
-      "Priority support",
-      "Marketplace: up to 50 products",
-      "Custom shop domain",
-      "Course enrollments & certificates"
-    ],
-    missing: ["SSO (SAML/OIDC)", "Dedicated success manager"],
-    cta: { label: "Choose Pro", href: "#choose-pro" }
-  },
-  {
-    id: "business",
-    name: "Business",
-    blurb: "Scale with reliability, security, and deeper insights.",
-    monthly: 29,
-    yearly: 276, // ~20% off vs. $348
-    features: [
-      "Everything in Pro",
-      "Team seats (5 included)",
-      "Advanced analytics & exports",
-      "API access & webhooks",
-      "Brand kit (graphics & themes)"
-    ],
-    missing: ["24/7 hotline", "Dedicated infra region"],
-    cta: { label: "Get Business", href: "#get-business" }
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    blurb: "Security, scale, and support for large organizations.",
-    monthly: null,  // Custom
-    yearly: null,   // Custom
-    features: [
-      "SSO (SAML / OIDC)",
-      "Uptime SLA & custom DPA",
-      "Dedicated success manager",
-      "White-label & multi-tenant",
-      "Volume discounts"
-    ],
-    cta: { label: "Contact Sales", href: "#contact-sales" }
-  }
-];
-
-/* ---------------------------------
-   Helpers
+   Helpers (unchanged behavior)
 ---------------------------------- */
 function useTilt() {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -117,19 +40,28 @@ function useTilt() {
 
 type Billing = "monthly" | "yearly";
 
+/** Tiny template helper for things like "Save {{pct}}%" or "Prices are in {{currency}}..." */
+function tmpl(s: string, vars: Record<string, string | number>) {
+  return s.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => String(vars[k] ?? ""));
+}
+
 function formatMoney(value: number, currency = "$") {
-  // Simple, locale-friendly formatting — adjust as needed
   return `${currency}${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 }
 
-function priceLabel(plan: Plan, billing: Billing, currency = "$") {
+function priceLabel(
+  plan: PricingPlan,
+  billing: Billing,
+  labels: PricingSectionContent["priceLabels"],
+  currency = "$"
+) {
   const v = billing === "monthly" ? plan.monthly : plan.yearly;
-  if (v === 0) return "Free";
-  if (v == null) return "Custom";
+  if (v === 0) return labels.free;
+  if (v == null) return labels.custom;
   return formatMoney(v, currency);
 }
 
-function savingsPct(plan: Plan) {
+function savingsPct(plan: PricingPlan) {
   if (plan.monthly == null || plan.yearly == null) return 0;
   const fullYear = plan.monthly * 12;
   const saved = fullYear - plan.yearly;
@@ -137,7 +69,7 @@ function savingsPct(plan: Plan) {
 }
 
 /* ---------------------------------
-   Icons
+   Icons (unchanged)
 ---------------------------------- */
 function CheckIcon() {
   return (
@@ -155,31 +87,74 @@ function MinusIcon() {
 }
 
 /* ---------------------------------
-   Main Component
+   Main Component (now data-driven)
 ---------------------------------- */
 export default function PricingSection({
   currency = "$",
   defaultBilling = "monthly" as Billing,
-  theme
+  theme,
+  lang = "en", // optional, default to 'en'
 }: {
   currency?: string;
   defaultBilling?: Billing;
   theme: any;
+  lang?: string;
 }) {
   const [billing, setBilling] = useState<Billing>(defaultBilling);
+  const [content, setContent] = useState<LandingContent | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [isLoading, setLoading] = useState<boolean>(true);
 
-  const badgeFor = (p: Plan) => {
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const data = await fetchLandingContent(lang);
+        if (!mounted) return;
+        setContent(data);
+        setErr(null);
+      } catch (e: any) {
+        if (!mounted) return;
+        setErr(e?.message || "Failed to load content");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+    return () => { mounted = false; };
+  }, [lang]);
+
+  if (isLoading) {
+    const loadingText = content?.loading || "Loading content...";
+    return <section className={`pr-wrap ${theme === 'dark' ? 'p--dark' : 'p--light'}`}>
+      <div className="pr-bg" aria-hidden="true" />
+      <div className="pr-head"><p className="pr-subtitle">{loadingText}</p></div>
+    </section>;
+  }
+
+  if (err || !content) {
+    const errorText = content?.error || err || "Failed to load content";
+    return <section className={`pr-wrap ${theme === 'dark' ? 'p--dark' : 'p--light'}`}>
+      <div className="pr-bg" aria-hidden="true" />
+      <div className="pr-head"><p className="pr-subtitle">{String(errorText)}</p></div>
+    </section>;
+  }
+
+  const pricing = content.pricing;
+  const note = tmpl(pricing.footer.noteTemplate, { currency });
+  const saveTpl = pricing.priceLabels.savePercentTemplate;
+
+  const badgeFor = (p: PricingPlan) => {
     const pct = savingsPct(p);
-    if (billing === "yearly" && pct >= 5) return `Save ${pct}%`;
+    if (billing === "yearly" && pct >= 5) return tmpl(saveTpl, { pct });
     return p.badge || "";
-  };
+    };
 
   return (
     <section className={`pr-wrap ${theme === 'dark' ? 'p--dark' : 'p--light'}`}>
       <div className="pr-bg" aria-hidden="true" />
       <header className="pr-head">
-        <h2 id="pr-title" className="pr-title">Simple, transparent pricing</h2>
-        <p className="pr-subtitle">Start free. Upgrade when you’re ready — no surprises.</p>
+        <h2 id="pr-title" className="pr-title">{pricing.title}</h2>
+        <p className="pr-subtitle">{pricing.subtitle}</p>
 
         {/* Billing Toggle */}
         <div className="pr-billing" role="group" aria-label="Billing period">
@@ -189,7 +164,7 @@ export default function PricingSection({
             onClick={() => setBilling("monthly")}
             aria-pressed={billing === "monthly"}
           >
-            Monthly
+            {pricing.billingLabels.monthly}
           </button>
           <div
             className="pr-switch"
@@ -203,32 +178,38 @@ export default function PricingSection({
                 setBilling(billing === "monthly" ? "yearly" : "monthly");
               }
             }}
-            title="Toggle yearly billing"
+            title={pricing.billingLabels.yearly}
           >
             <span className={`pr-switch__knob ${billing === "yearly" ? "is-on" : ""}`} />
-            <span className="pr-switch__label">Yearly</span>
+            <span className="pr-switch__label">{pricing.billingLabels.yearly}</span>
           </div>
         </div>
       </header>
 
       <div className="pr-grid">
-        {PLANS.map((p, i) => (
+        {pricing.plans.map((p, i) => (
           <PlanCard
             key={p.id}
             plan={p}
             index={i}
             billing={billing}
             currency={currency}
+            labels={pricing.priceLabels}
+            billedAnnuallyLabel={pricing.billingLabels.billedAnnually}
             badge={badgeFor(p)}
           />
         ))}
       </div>
 
       <footer className="pr-foot">
-        <p className="pr-note">Prices are in {currency}. Taxes may apply. You can change or cancel anytime.</p>
+        <p className="pr-note">{note}</p>
         <div className="pr-cta">
-          <a href="#contact" className="pr-btn pr-btn--ghost">Contact Us</a>
-          <a href="#get-started" className="pr-btn pr-btn--primary">Get Started</a>
+          <a href={pricing.footer.contact.href} className="pr-btn pr-btn--ghost">
+            {pricing.footer.contact.label}
+          </a>
+          <a href={pricing.footer.getStarted.href} className="pr-btn pr-btn--primary">
+            {pricing.footer.getStarted.label}
+          </a>
         </div>
       </footer>
     </section>
@@ -236,18 +217,27 @@ export default function PricingSection({
 }
 
 /* ---------------------------------
-   Card
+   Card (reads labels from JSON)
 ---------------------------------- */
 function PlanCard({
-  plan, index, billing, currency, badge
+  plan, index, billing, currency, labels, billedAnnuallyLabel, badge
 }: {
-  plan: Plan; index: number; billing: Billing; currency: string; badge: string;
+  plan: PricingPlan;
+  index: number;
+  billing: Billing;
+  currency: string;
+  labels: PricingSectionContent["priceLabels"];
+  billedAnnuallyLabel: string;
+  badge: string;
 }) {
   const tiltRef = useTilt();
-  const price = priceLabel(plan, billing, currency);
-  const unit = price === "Free" || price === "Custom"
-    ? ""
-    : billing === "monthly" ? "/mo" : "/yr";
+  const price = priceLabel(plan, billing, labels, currency);
+  const unit =
+    price === labels.free || price === labels.custom
+      ? ""
+      : billing === "monthly"
+      ? labels.perMonth
+      : labels.perYear;
 
   return (
     <article
@@ -271,8 +261,8 @@ function PlanCard({
       <div className="pr-price">
         <span className="pr-price__main">{price}</span>
         {unit && <span className="pr-price__unit">{unit}</span>}
-        {(billing === "yearly" && plan.monthly && plan.yearly) && (
-          <span className="pr-price__sub">Billed annually</span>
+        {(billing === "yearly" && plan.monthly != null && plan.yearly != null) && (
+          <span className="pr-price__sub">{billedAnnuallyLabel}</span>
         )}
       </div>
 

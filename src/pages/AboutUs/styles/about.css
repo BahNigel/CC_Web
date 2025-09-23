@@ -1,0 +1,38 @@
+/* src/pages/About/about.module.css */
+
+/* Theme tokens (scoped to this page via data-theme) */
+.page {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --accent: #3b82f6;
+  --accent-contrast: #ffffff;
+  --ring: rgba(59, 130, 246, 0.25);
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page[data-theme="dark"] {
+  --bg: #0b1020;
+  --text: #e5e7eb;
+  --muted: #9aa4b2;
+  --card: #121831;
+  --border: #2a3352;
+  --accent: #60a5fa;
+  --accent-contrast: #0b1020;
+  --ring: rgba(96, 165, 250, 0.25);
+}
+
+/* Page layout */
+.page {
+  padding-inline: clamp(16px, 4vw, 48px);
+  padding-block-end: 8rem;
+}
+
+/* In-page section spacing */
+.section {
+  margin-block: 4rem;
+}

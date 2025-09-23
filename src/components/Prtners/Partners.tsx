@@ -1,5 +1,6 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./styles/Partners.css";
+import { fetchGeneral, type General } from "../../lib/landingContent"; // ⬅️ adjust path if needed
 
 type PartnerLogo = {
   name: string;
@@ -36,6 +37,7 @@ export default function PartnersSection({
   grayscale = true,
   speedS = 26,            // base speed (seconds per loop)
   copies = 2,             // how many copies per row to render (2+ makes it circular)
+  lang = "en",            // NEW: which /languages/<lang>/general.json to read
 }: {
   title?: string;
   subtitle?: string;
@@ -44,10 +46,35 @@ export default function PartnersSection({
   grayscale?: boolean;
   speedS?: number;
   copies?: number;
+  lang?: string;
 }) {
+  // general.json (loading/error/retry)
+  const [general, setGeneral] = useState<General | null>(null);
+  const [genErr, setGenErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const g = await fetchGeneral(lang);
+        if (!mounted) return;
+        setGeneral(g);
+        setGenErr(null);
+      } catch (e: any) {
+        if (!mounted) return;
+        setGenErr(e?.message || "Failed to load");
+      }
+    })();
+    return () => { mounted = false; };
+  }, [lang]);
+
   // ensure at least 2 copies for seamless loop
   const copiesSafe = Math.max(2, Math.floor(copies));
   const data = useMemo(() => splitIntoRows(logos, rows), [logos, rows]);
+
+  const loadingText = general?.loading ?? "Loading…";
+  const errorText = general?.error ?? "Failed to load";
+  const retryText = general?.retry ?? "Try again later";
 
   return (
     <section id="partners" className="pt-wrap" aria-labelledby="pt-title">
@@ -57,69 +84,80 @@ export default function PartnersSection({
         <p className="pt-subtitle">{subtitle}</p>
       </header>
 
-      <div className="pt-marquees" aria-label="Partner logos carousel">
-        {data.map((row, rIdx) => (
-          <div
-            key={rIdx}
-            className={`pt-marquee ${rIdx % 2 ? "is-reverse" : ""}`}
-            style={
-              {
-                ["--speed" as any]: `${Math.max(12, speedS - rIdx * 4)}s`,
-                ["--copies" as any]: copiesSafe,
-              } as React.CSSProperties
-            }
-          >
-            <div className="pt-marquee__track">
-              {Array.from({ length: copiesSafe })
-                .flatMap(() => row)
-                .map((logo, i) => {
-                  const content = (
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      title={logo.name}
-                      loading="lazy"
-                      decoding="async"
-                      className={`pt-logo__img ${grayscale ? "is-muted" : ""}`}
-                    />
-                  );
-                  return (
-                    <div className="pt-logo" key={`${logo.name}-${i}`}>
-                      {logo.href ? (
-                        <a
-                          href={logo.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={logo.name}
+      {/* Empty/No logos state (uses general.json copy) */}
+      {logos.length === 0 ? (
+        <div className="pt-empty" role="status" aria-live="polite">
+          <p className="pt-empty__text">{errorText}</p>
+          <p className="pt-empty__hint">{retryText}</p>
+        </div>
+      ) : (
+        <>
+          {/* Marquees */}
+          <div className="pt-marquees" aria-label="Partner logos carousel">
+            {data.map((row, rIdx) => (
+              <div
+                key={rIdx}
+                className={`pt-marquee ${rIdx % 2 ? "is-reverse" : ""}`}
+                style={
+                  {
+                    ["--speed" as any]: `${Math.max(12, speedS - rIdx * 4)}s`,
+                    ["--copies" as any]: copiesSafe,
+                  } as React.CSSProperties
+                }
+              >
+                <div className="pt-marquee__track">
+                  {Array.from({ length: copiesSafe })
+                    .flatMap(() => row)
+                    .map((logo, i) => {
+                      const content = (
+                        <img
+                          src={logo.src}
+                          alt={logo.name}
                           title={logo.name}
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        content
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
+                          loading="lazy"
+                          decoding="async"
+                          className={`pt-logo__img ${grayscale ? "is-muted" : ""}`}
+                        />
+                      );
+                      return (
+                        <div className="pt-logo" key={`${logo.name}-${i}`}>
+                          {logo.href ? (
+                            <a
+                              href={logo.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={logo.name}
+                              title={logo.name}
+                            >
+                              {content}
+                            </a>
+                          ) : (
+                            content
+                          )}
+                        </div>
+                      );
+                    })}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {/* Reduced-motion fallback grid */}
-      <ul className="pt-grid" role="list">
-        {logos.map((l, i) => (
-          <li key={i} className="pt-grid__item">
-            {l.href ? (
-              <a href={l.href} target="_blank" rel="noreferrer" aria-label={l.name}>
-                <img src={l.src} alt={l.name} loading="lazy" decoding="async" />
-              </a>
-            ) : (
-              <img src={l.src} alt={l.name} loading="lazy" decoding="async" />
-            )}
-          </li>
-        ))}
-      </ul>
+          {/* Reduced-motion fallback grid */}
+          <ul className="pt-grid" role="list" aria-busy={general ? "false" : "true"} aria-label={general ? undefined : loadingText}>
+            {logos.map((l, i) => (
+              <li key={i} className="pt-grid__item">
+                {l.href ? (
+                  <a href={l.href} target="_blank" rel="noreferrer" aria-label={l.name}>
+                    <img src={l.src} alt={l.name} loading="lazy" decoding="async" />
+                  </a>
+                ) : (
+                  <img src={l.src} alt={l.name} loading="lazy" decoding="async" />
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

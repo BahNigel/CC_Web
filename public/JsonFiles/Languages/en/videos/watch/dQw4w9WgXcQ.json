@@ -1,0 +1,71 @@
+{
+  "meta": { "version": 1 },
+  "video": {
+    "videoId": "dQw4w9WgXcQ",
+    "title": "Shipping Reliability: The Playbook",
+    "description": "A practical guide to small, safe releases you can ship every week.\n\nIn this session we cover:\n• Feature flags, canaries, rollbacks\n• Observability signals that matter\n• Runbook + incident hygiene\n\nLinks:\n- Docs: /docs/releases\n- CLI: npm i -g cc-cli\n",
+    "category": "Engineering",
+    "tags": ["devops", "observability", "releases"],
+    "durationSec": 582,
+    "publishedAt": "2025-09-12T10:00:00Z"
+  },
+  "channel": {
+    "id": "ch_eng",
+    "name": "Engineering",
+    "avatar": "https://i.pravatar.cc/120?img=15",
+    "subscribers": "38.7K"
+  },
+  "stats": {
+    "views": 124560,
+    "likes": 2541
+  },
+  "chapters": [
+    { "t": 0, "label": "Intro & goals" },
+    { "t": 65, "label": "Feature flags: ship dark" },
+    { "t": 220, "label": "Observability signals" },
+    { "t": 410, "label": "Runbook hygiene" }
+  ],
+  "recommended": [
+    {
+      "videoId": "kXYiU_JCYtU",
+      "title": "Observability That Matters",
+      "channelName": "CC Official",
+      "channelAvatar": "https://i.pravatar.cc/120?img=12",
+      "durationSec": 410,
+      "publishedAt": "2025-09-08T09:20:00Z"
+    },
+    {
+      "videoId": "3JZ_D3ELwOQ",
+      "title": "Prompt Guardrails That Actually Work",
+      "channelName": "ML & AI",
+      "channelAvatar": "https://i.pravatar.cc/120?img=8",
+      "durationSec": 748,
+      "publishedAt": "2025-08-29T16:10:00Z"
+    },
+    {
+      "videoId": "tVj0ZTS4WF4",
+      "title": "Product Walkthrough: CC Platform v2",
+      "channelName": "CC Official",
+      "channelAvatar": "https://i.pravatar.cc/120?img=49",
+      "durationSec": 920,
+      "publishedAt": "2025-09-10T12:00:00Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c1",
+      "author": { "name": "M. Chen", "avatar": "https://i.pravatar.cc/80?img=8" },
+      "text": "Love the clear SLO + rollback checklist. Already adopted with our team 👏",
+      "publishedAt": "2025-09-12T14:22:00Z",
+      "likes": 42,
+      "pinned": true
+    },
+    {
+      "id": "c2",
+      "author": { "name": "L. Kamga", "avatar": "https://i.pravatar.cc/80?img=32" },
+      "text": "The canary pattern + feature flags combo is 💯. Would love a follow-up with dashboards.",
+      "publishedAt": "2025-09-13T09:11:00Z",
+      "likes": 18
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "Documentation",
+    "a11y": { "quickNav": "Jump to docs sections" },
+    "search": { "placeholder": "Search docs, API, or guides…" }
+  },
+  "stats": [
+    { "value": "140+", "label": "Pages" },
+    { "value": "35+", "label": "Components" },
+    { "value": "99.95%", "label": "API uptime (target)" }
+  ],
+  "quickstarts": [
+    {
+      "title": "5-minute Quickstart",
+      "desc": "Spin up the SDK, authenticate, and call your first API.",
+      "href": "/docs/quickstart"
+    },
+    {
+      "title": "Deploy with Docker",
+      "desc": "Production-grade container image with health checks.",
+      "href": "/docs/deploy/docker"
+    },
+    {
+      "title": "Secure by Default",
+      "desc": "Secrets, keys, and least-privilege examples.",
+      "href": "/docs/security/basics"
+    }
+  ],
+  "guides": [
+    {
+      "title": "Observability Setup",
+      "desc": "Logs, metrics, traces—wired in minutes.",
+      "href": "/docs/observability/setup"
+    },
+    {
+      "title": "Feature Flags & Safe Releases",
+      "desc": "Roll out with confidence and instant rollback.",
+      "href": "/docs/releases/feature-flags"
+    },
+    {
+      "title": "Multi-tenant Architecture",
+      "desc": "Boundaries, isolation, and billing models.",
+      "href": "/docs/architecture/multitenancy"
+    }
+  ],
+  "collections": [
+    {
+      "title": "Core",
+      "items": [
+        { "label": "Overview", "href": "/docs" },
+        { "label": "Concepts", "href": "/docs/concepts" },
+        { "label": "CLI", "href": "/docs/cli" }
+      ]
+    },
+    {
+      "title": "Security",
+      "items": [
+        { "label": "Auth & Tokens", "href": "/docs/security/auth" },
+        { "label": "RBAC", "href": "/docs/security/rbac" },
+        { "label": "Audit Logs", "href": "/docs/security/audit" }
+      ]
+    },
+    {
+      "title": "Platform",
+      "items": [
+        { "label": "Webhooks", "href": "/docs/platform/webhooks" },
+        { "label": "Events", "href": "/docs/platform/events" },
+        { "label": "Rate Limits", "href": "/docs/platform/rate-limits" }
+      ]
+    }
+  ],
+  "api": {
+    "groups": [
+      {
+        "title": "Auth",
+        "endpoints": [
+          { "method": "POST", "path": "/v1/token", "desc": "Exchange client credentials for an access token.", "href": "/docs/api/auth#post-token" },
+          { "method": "POST", "path": "/v1/token/refresh", "desc": "Refresh an existing token.", "href": "/docs/api/auth#post-token-refresh" }
+        ]
+      },
+      {
+        "title": "Users",
+        "endpoints": [
+          { "method": "GET", "path": "/v1/users", "desc": "List users (paginated).", "href": "/docs/api/users#get-users" },
+          { "method": "POST", "path": "/v1/users", "desc": "Create a new user.", "href": "/docs/api/users#post-users" },
+          { "method": "GET", "path": "/v1/users/{id}", "desc": "Get a single user.", "href": "/docs/api/users#get-user" }
+        ]
+      },
+      {
+        "title": "Projects",
+        "endpoints": [
+          { "method": "GET", "path": "/v1/projects", "desc": "List projects.", "href": "/docs/api/projects#get-projects" },
+          { "method": "POST", "path": "/v1/projects", "desc": "Create a project.", "href": "/docs/api/projects#post-projects" },
+          { "method": "DELETE", "path": "/v1/projects/{id}", "desc": "Delete a project.", "href": "/docs/api/projects#delete-project" }
+        ]
+      }
+    ]
+  },
+  "sdks": [
+    {
+      "lang": "JavaScript",
+      "pkg": "@cc/sdk",
+      "install": "npm i @cc/sdk",
+      "href": "/docs/sdks/js"
+    },
+    {
+      "lang": "Python",
+      "pkg": "cc-sdk",
+      "install": "pip install cc-sdk",
+      "href": "/docs/sdks/python"
+    },
+    {
+      "lang": "Go",
+      "pkg": "github.com/cc/sdk",
+      "install": "go get github.com/cc/sdk",
+      "href": "/docs/sdks/go"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "v2.1.0",
+      "date": "2025-09-10",
+      "summary": "New Observability API; faster auth flows; minor breaking change in /v1/projects.",
+      "href": "/docs/changelog#v2-1-0"
+    },
+    {
+      "version": "v2.0.4",
+      "date": "2025-08-22",
+      "summary": "SDK bug fixes, improved retries with jitter.",
+      "href": "/docs/changelog#v2-0-4"
+    }
+  ],
+  "newsletter": {
+    "placeholder": "you@company.com",
+    "ctaLabel": "Subscribe to updates"
+  }
+}

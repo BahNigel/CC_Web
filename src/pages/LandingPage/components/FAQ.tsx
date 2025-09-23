@@ -1,122 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./styles/FAQ.css";
-
-/* ===========================
-   Types & Data
-   =========================== */
-type CatKey =
-  | "general"
-  | "services"
-  | "marketplace"
-  | "counseling"
-  | "health"
-  | "education"
-  | "billing"
-  | "account"
-  | "technical"
-  | "privacy";
-
-type QA = {
-  id: string;        // used for deep-links: #faq-{id}
-  cat: CatKey;
-  q: string;
-  a: string;         // keep string for JSON-LD SEO
-};
-
-const CATS: { key: CatKey | "all"; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "general", label: "General" },
-  { key: "services", label: "Services" },
-  { key: "marketplace", label: "Marketplace" },
-  { key: "counseling", label: "Counseling" },
-  { key: "health", label: "Health" },
-  { key: "education", label: "Education" },
-  { key: "billing", label: "Billing" },
-  { key: "account", label: "Account" },
-  { key: "technical", label: "Technical" },
-  { key: "privacy", label: "Privacy" },
-];
-
-const FAQS: QA[] = [
-  {
-    id: "what-we-offer",
-    cat: "general",
-    q: "What services do you provide?",
-    a: "We offer counseling, freelancing (web, desktop, and mobile app development), graphic designing, a marketplace for shops and products with door-to-door delivery and in-store pickup, health consultation, online education, and uplifting content."
-  },
-  {
-    id: "how-to-start-project",
-    cat: "services",
-    q: "How do I start a freelancing project with you?",
-    a: "Click “Start a Project”, share your goals, timeline, and budget. We’ll propose scope, milestones, and pricing. Once aligned, we kick off with a short discovery and a clear plan."
-  },
-  {
-    id: "graphics-process",
-    cat: "services",
-    q: "What does your graphic design process look like?",
-    a: "We begin with a brief and references, then deliver moodboards and initial concepts. You get structured revisions and final assets optimized for print and digital."
-  },
-  {
-    id: "list-shop",
-    cat: "marketplace",
-    q: "How do I list my shop and products?",
-    a: "Create a seller account, add your shop details, upload products with photos, prices, and stock. Choose delivery and pickup options, then publish. Your items become searchable instantly."
-  },
-  {
-    id: "delivery-options",
-    cat: "marketplace",
-    q: "Do you support delivery and in-store pickup?",
-    a: "Yes—sellers can offer door-to-door delivery, in-store pickup, or both. Buyers pick their preference at checkout."
-  },
-  {
-    id: "counseling-sessions",
-    cat: "counseling",
-    q: "How do counseling sessions work?",
-    a: "Sessions can be one-on-one or group, online or in person. We start with a confidential intake, set goals together, and agree on a follow-up plan tailored to your needs."
-  },
-  {
-    id: "health-scope",
-    cat: "health",
-    q: "Is health consultation a medical service?",
-    a: "We provide practical wellness guidance and referrals when needed. We don’t replace licensed medical care; for emergencies or diagnoses, please consult your local healthcare provider."
-  },
-  {
-    id: "courses-info",
-    cat: "education",
-    q: "Are your courses live or self-paced?",
-    a: "Both. You’ll find self-paced modules with progress tracking and certificates, plus live sessions for Q&A and hands-on practice when available."
-  },
-  {
-    id: "pricing-refunds",
-    cat: "billing",
-    q: "Do you offer refunds or trials?",
-    a: "We provide a free Starter plan so you can explore before upgrading. If something goes wrong with a paid plan, contact us and we’ll review refund options case by case."
-  },
-  {
-    id: "payment-methods",
-    cat: "billing",
-    q: "What payment methods do you accept?",
-    a: "We accept major cards and region-appropriate options where available. For Business and Enterprise, invoicing can be arranged."
-  },
-  {
-    id: "account-support",
-    cat: "account",
-    q: "How do I get support?",
-    a: "Use the Contact form or email us. Pro receives priority support; Business and Enterprise include extended options per agreement."
-  },
-  {
-    id: "tech-requirements",
-    cat: "technical",
-    q: "What browsers and devices are supported?",
-    a: "We support modern browsers (Chrome, Edge, Safari, Firefox) on desktop and mobile. For the best experience, keep your browser up to date."
-  },
-  {
-    id: "data-privacy",
-    cat: "privacy",
-    q: "How do you handle my data?",
-    a: "We use secure-by-default practices, limit data access, and never sell personal data. You can request export or deletion of your data in line with our policy."
-  }
-];
+import {
+  type LandingContent,
+  type FAQSectionContent,
+  type FAQItem,
+  type FAQCategory,
+  fetchLandingContent,
+} from "../../../lib/landingContent"; // ⬅️ adjust path if needed
 
 /* ===========================
    Icons (inline, no deps)
@@ -157,23 +47,65 @@ function useDebounced<T>(value: T, ms = 180) {
 /* ===========================
    Main Component
    =========================== */
-export default function FAQSection({theme}:{theme:any}) {
-  const [active, setActive] = useState<(typeof CATS)[number]["key"]>("all");
+export default function FAQSection({
+  theme,
+  lang = "en",
+}: {
+  theme: any;
+  lang?: string;
+}) {
+  const [content, setContent] = useState<LandingContent | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [isLoading, setLoading] = useState<boolean>(true);
+
+  // UI state
+  const [active, setActive] = useState<string>("all");
   const [query, setQuery] = useState("");
   const debounced = useDebounced(query);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Filter
+  // Load content
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const data = await fetchLandingContent(lang);
+        if (!mounted) return;
+        setContent(data);
+        setErr(null);
+      } catch (e: any) {
+        if (!mounted) return;
+        setErr(e?.message || "Failed to load content");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, [lang]);
+
+  const faq = content?.faq;
+
+  // Derived UI lists
+  const CATS: { key: string; label: string }[] = useMemo(() => {
+    if (!faq) return [{ key: "all", label: "All" }];
+    return [{ key: "all", label: faq.labels.all }, ...faq.categories];
+  }, [faq]);
+
+  const FAQS: FAQItem[] = faq?.items ?? [];
+
+  // Filter items
   const items = useMemo(() => {
     const q = normalize(debounced.trim());
     return FAQS.filter((f) => {
-      const catOk = active === "all" ? true : f.cat === active;
+      const catOk = active === "all" ? true : f.cat === (active as any);
       if (!q) return catOk;
       const hay = normalize(f.q + " " + f.a);
       return catOk && hay.includes(q);
     });
-  }, [active, debounced]);
+  }, [FAQS, active, debounced]);
 
   // Deep link: open item if hash matches
   useEffect(() => {
@@ -193,41 +125,38 @@ export default function FAQSection({theme}:{theme:any}) {
 
   // SEO: JSON-LD for all FAQs (not just filtered)
   const jsonLd = useMemo(() => {
+    const list = FAQS.length ? FAQS : [];
     const graph = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": FAQS.map((f) => ({
+      "mainEntity": list.map((f) => ({
         "@type": "Question",
         "name": f.q,
         "acceptedAnswer": { "@type": "Answer", "text": f.a },
       })),
     };
     return JSON.stringify(graph);
-  }, []);
+  }, [FAQS]);
 
   const toggle = (id: string) => {
     setOpen((prev) => {
-        const next = new Set(prev);
-        if (next.has(id)) next.delete(id);
-        else next.add(id);
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
 
-        // Update the URL hash without scrolling or reloading (ESLint-safe)
-        if (next.has(id) && typeof window !== "undefined") {
+      // Update the URL hash without scrolling or reloading
+      if (next.has(id) && typeof window !== "undefined") {
         try {
-            const url = new URL(window.location.href);
-            url.hash = `faq-${id}`;
-            window.history.replaceState(null, "", url.toString());
+          const url = new URL(window.location.href);
+          url.hash = `faq-${id}`;
+          window.history.replaceState(null, "", url.toString());
         } catch {
-            // no-op
+          // no-op
         }
-        }
-        return next;
+      }
+      return next;
     });
-    };
-
-
-  const expandAll = () => setOpen(new Set(items.map((i) => i.id)));
-  const collapseAll = () => setOpen(new Set());
+  };
 
   const copyLink = async (id: string) => {
     const url = `${window.location.origin}${window.location.pathname}#faq-${id}`;
@@ -235,17 +164,42 @@ export default function FAQSection({theme}:{theme:any}) {
       await navigator.clipboard?.writeText(url);
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 1200);
-    } catch {}
+    } catch {
+      // no-op
+    }
   };
+
+  // Loading & error states (use root-level strings if present)
+  if (isLoading) {
+    const loadingText = content?.loading || "Loading content...";
+    return (
+      <section className={`faq-wrap ${theme === "dark" ? "q--dark" : "q--light"}`}>
+        <div className="faq-bg" aria-hidden="true" />
+        <div className="faq-head">
+          <p className="faq-subtitle">{loadingText}</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (err || !faq) {
+    const errorText = content?.error || err || "Failed to load content";
+    return (
+      <section className={`faq-wrap ${theme === "dark" ? "q--dark" : "q--light"}`}>
+        <div className="faq-bg" aria-hidden="true" />
+        <div className="faq-head">
+          <p className="faq-subtitle">{String(errorText)}</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={`faq-wrap ${theme === 'dark' ? 'q--dark' : 'q--light'}`}>
       <div className="faq-bg" aria-hidden="true" />
       <header className="faq-head">
-        <h2 id="faq-title" className="faq-title">Frequently Asked Questions</h2>
-        <p className="faq-subtitle">
-          Quick answers about our services, marketplace, courses, and more.
-        </p>
+        <h2 id="faq-title" className="faq-title">{faq.title}</h2>
+        <p className="faq-subtitle">{faq.subtitle}</p>
 
         {/* Search */}
         <div className="faq-search">
@@ -254,8 +208,8 @@ export default function FAQSection({theme}:{theme:any}) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search FAQs..."
-            aria-label="Search FAQs"
+            placeholder={faq.search.placeholder}
+            aria-label={faq.search.ariaLabel}
             className="faq-search__input"
           />
         </div>
@@ -277,17 +231,19 @@ export default function FAQSection({theme}:{theme:any}) {
 
         {/* Expand/Collapse */}
         <div className="faq-tools">
-          <button className="faq-btn" onClick={expandAll}>Expand all</button>
-          <button className="faq-btn" onClick={collapseAll}>Collapse all</button>
+          <button className="faq-btn" onClick={() => setOpen(new Set(faq.items.map(i => i.id)))}>
+            {faq.labels.expandAll}
+          </button>
+          <button className="faq-btn" onClick={() => setOpen(new Set())}>
+            {faq.labels.collapseAll}
+          </button>
         </div>
       </header>
 
       {/* List */}
       <ul className="faq-list" role="list">
         {items.length === 0 && (
-          <li className="faq-empty">
-            No results. Try a different keyword or category.
-          </li>
+          <li className="faq-empty">{faq.labels.empty}</li>
         )}
         {items.map((f, i) => {
           const isOpen = open.has(f.id);
@@ -315,7 +271,7 @@ export default function FAQSection({theme}:{theme:any}) {
                   <button
                     className="faq-link"
                     type="button"
-                    title="Copy link to this answer"
+                    title={faq.labels.copyLinkTitle}
                     onClick={(e) => {
                       e.stopPropagation();
                       copyLink(f.id);
@@ -323,7 +279,7 @@ export default function FAQSection({theme}:{theme:any}) {
                   >
                     {Icons.Link}
                     <span className={`faq-link__toast ${copiedId === f.id ? "is-show" : ""}`}>
-                      Copied!
+                      {faq.labels.copied}
                     </span>
                   </button>
                   <span className="faq-chevron">{Icons.Chevron}</span>
@@ -347,7 +303,9 @@ export default function FAQSection({theme}:{theme:any}) {
 
       <footer className="faq-foot">
         <p className="faq-note">
-          Still need help? <a href="#contact" className="faq-link-text">Contact us</a> — we’ll get back quickly.
+          {faq.footer.pre}{" "}
+          <a href={faq.footer.contact.href} className="faq-link-text">{faq.footer.contact.label}</a>
+          {faq.footer.post ?? ""}
         </p>
       </footer>
 

@@ -1,0 +1,77 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "Resources",
+    "a11y": { "quickNav": "Jump to resources sections" }
+  },
+  "featured": [
+    {
+      "title": "Production Readiness Checklist",
+      "desc": "A pragmatic, high-signal list you can run before every launch.",
+      "href": "/resources/production-readiness"
+    },
+    {
+      "title": "Clean Architecture Cheat-Sheet",
+      "desc": "Boundaries, modules, and contracts you’ll actually keep.",
+      "href": "/resources/clean-architecture-cheatsheet"
+    }
+  ],
+  "guides": [
+    {
+      "title": "Observability 101",
+      "desc": "From logs/metrics/traces to a dashboard you can trust.",
+      "href": "/resources/observability-101"
+    },
+    {
+      "title": "Secure by Default",
+      "desc": "Threat modeling lite + sane defaults for web backends.",
+      "href": "/resources/secure-by-default"
+    },
+    {
+      "title": "Small, Safe Releases",
+      "desc": "Feature flags, canaries, and instant rollback.",
+      "href": "/resources/safe-releases"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Incident Review: Anatomy of a Fast Restore",
+      "length": "12:47",
+      "href": "https://example.com/videos/fast-restore"
+    },
+    {
+      "title": "Demos: Observability in Practice",
+      "length": "18:05",
+      "href": "https://example.com/videos/observability-demo"
+    }
+  ],
+  "links": {
+    "categories": [
+      {
+        "title": "Engineering",
+        "items": [
+          { "label": "API Design Principles", "href": "/resources/api-design" },
+          { "label": "Caching Playbook", "href": "/resources/caching-playbook" }
+        ]
+      },
+      {
+        "title": "DevOps",
+        "items": [
+          { "label": "IaC Starter Templates", "href": "/resources/iac-starters" },
+          { "label": "Runbooks & On-Call", "href": "/resources/runbooks" }
+        ]
+      },
+      {
+        "title": "ML/AI",
+        "items": [
+          { "label": "Training Pipeline Skeleton", "href": "/resources/ml-pipeline" },
+          { "label": "Evaluation & Guardrails", "href": "/resources/ai-guardrails" }
+        ]
+      }
+    ]
+  },
+  "newsletter": {
+    "placeholder": "you@company.com",
+    "ctaLabel": "Subscribe"
+  }
+}

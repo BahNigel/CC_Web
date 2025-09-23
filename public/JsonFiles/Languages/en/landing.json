@@ -1,0 +1,505 @@
+{
+  "error": "Failed to load content",
+  "loading": "Loading content...",
+  "hero": {
+    "title": {
+      "title_1": "Christian Community",
+      "title_2": " · ",
+      "title_3": "Kingdom Impact Venture"
+    },
+    "subtitle": "A global, Christ-centered movement where technology, education, health, and commerce unite to help you discover your God-given purpose—and live it fully.",
+    "cta": "Join the Movement",
+    "blog": "Explore Our Insights",
+    "faword": {
+      "faword_1": {
+        "title": "Kingdom Impact Venture (KIV)",
+        "description": "Our innovation arm building platforms and institutions in social connection, education, commerce, and health—designed to empower individuals and transform communities with excellence and purpose."
+      },
+      "faword_2": {
+        "title": "Shekinah Global",
+        "description": "Our ministry arm that nurtures the spiritual heart of CC—prayer, discipleship, and outreach—so every venture stays rooted in Christ while achieving lasting impact."
+      }
+    }
+  },
+  "logoCloud": {
+    "items": [
+      {
+        "abbr": "KIS",
+        "full": "Kingdom Impact Social",
+        "desc": "A faith-first social network where believers everywhere connect, share, pray, and grow in a safe, uplifting space.",
+        "logo": "Cpu",
+        "comingSoon": "Launching · September 2025"
+      },
+      {
+        "abbr": "KIE",
+        "full": "Kingdom Impact Education",
+        "desc": "Holistic, industry-aligned learning—combining strong fundamentals, mentorship, and real projects to turn knowledge into purpose.",
+        "logo": "Server"
+      },
+      {
+        "abbr": "KIM",
+        "full": "Kingdom Impact Market",
+        "desc": "A values-driven marketplace and fintech ecosystem supporting entrepreneurs, churches, and ethical trade across our community.",
+        "logo": "Database"
+      },
+      {
+        "abbr": "KIH",
+        "full": "Kingdom Impact Health",
+        "desc": "Compassionate care that integrates excellent medicine with prayer, counseling, and whole-person well-being.",
+        "logo": "Shield"
+      }
+    ]
+    },
+    "aboutUs": {
+        "title": "About Us",
+        "sections": [
+        {
+            "id": "faith",
+            "title": "Rooted in Faith",
+            "subtitle": "Christ-centered values that shape everything we do",
+            "body": "At Christian Community, we believe that true purpose begins with God. Our vision is anchored in biblical truth, and every initiative we build is guided by values of integrity, compassion, and service. Whether we are innovating in education, launching a new marketplace, or supporting holistic health, our foundation remains unshakably Christ-centered. Faith is not just a part of what we do—it is the heart of who we are. By aligning modern solutions with timeless principles, we are raising a generation equipped to impact the world while staying deeply rooted in God’s Word.",
+            "image": "https://media.istockphoto.com/id/163689960/photo/paper-men-joining-together-as-team-union-family-or-network.jpg?s=1024x1024&w=is&k=20&c=c9qYl7pIkGHIgR8yMvbZtX6mvMEvuHOgAnKG07y174g="
+        },
+        {
+            "id": "education",
+            "title": "Education",
+            "subtitle": "Training leaders for life and purpose",
+            "body": "Education at CC goes beyond textbooks and classrooms—it is about transforming minds and shaping leaders. We provide structured learning that combines strong fundamentals with practical application, ensuring every student can turn knowledge into purpose. Our programs integrate mentorship, professional training, and spiritual growth, empowering individuals to thrive not only in their careers but also in their calling. By connecting industry-relevant skills with biblical values, we prepare a new generation to solve real-world problems with wisdom, creativity, and faith-driven excellence.",
+            "image": "https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1600&auto=format&fit=crop"
+        },
+        {
+            "id": "health",
+            "title": "Health",
+            "subtitle": "Healing for body, mind, and spirit",
+            "body": "Health is a gift from God, and at CC we believe in caring for the whole person—body, mind, and spirit. Our approach brings together compassionate medical care, wellness education, preventive practices, and the power of prayer. We provide guidance on healthy living, create supportive communities, and connect people with the resources they need for long-term well-being. Whether it’s physical healing, emotional support, or spiritual renewal, our mission is to restore wholeness and equip individuals to live vibrant, impactful lives rooted in God’s peace and strength.",
+            "image": "https://images.unsplash.com/photo-1554284126-aa88f22d8b74?q=80&w=1600&auto=format&fit=crop"
+        },
+        {
+            "id": "finance",
+            "title": "Finance & Marketplace",
+            "subtitle": "Empowering ethical growth",
+            "body": "At CC, we believe financial empowerment should never come at the cost of integrity. That’s why we teach stewardship, ethical finance, and sustainable entrepreneurship rooted in biblical values. Through our Kingdom Impact Marketplace and fintech initiatives, we create opportunities for individuals and businesses to grow while serving their communities with honesty and excellence. We equip entrepreneurs with tools to innovate, manage resources wisely, and expand their reach, fostering wealth creation that uplifts families, churches, and societies without compromising spiritual principles.",
+            "image": "https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1600&auto=format&fit=crop"
+        },
+        {
+            "id": "social",
+            "title": "Social Life",
+            "subtitle": "Community that uplifts and inspires",
+            "body": "Christian Community is more than a platform—it is a family where lives are transformed through authentic fellowship. We believe growth happens best in meaningful relationships, so we create opportunities for believers to connect, share experiences, and encourage one another. Through our social initiatives, both online and offline, members can engage in purposeful conversations, join uplifting activities, and build accountability that strengthens their walk with God. Together we celebrate victories, overcome challenges, and inspire one another to live out our faith boldly in every sphere of life.",
+            "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1600&auto=format&fit=crop"
+        }
+        ]
+
+
+  },
+  "testimonialSection": {
+    "title": "What Our Members Say",
+    "subtitle": "Real stories from our community",
+    "testimonials": [
+      {
+        "quote": "This platform helped our community grow in faith and knowledge—interactive lessons, caring mentors, and real impact.",
+        "name": "Grace N.",
+        "role": "Community Lead, Hope Fellowship",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&q=80",
+        "org": "Hope Fellowship",
+        "orgLogo": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
+        "rating": 5
+      },
+      {
+        "quote": "The health resources are practical and compassionate. We’ve seen tangible improvements in wellness across our group.",
+        "name": "Dr. Samuel A.",
+        "role": "Medical Volunteer",
+        "avatar": "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=256&q=80",
+        "org": "FaithCare",
+        "orgLogo": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
+        "rating": 5
+      },
+      {
+        "quote": "Financial coaching was a game changer—clear, ethical guidance that respected our values and built confidence.",
+        "name": "Marisol R.",
+        "role": "Entrepreneur",
+        "avatar": "https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=256&q=80",
+        "org": "Marketplace Network",
+        "orgLogo": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
+        "rating": 4.5
+      },
+      {
+        "quote": "I found real fellowship here. The social features make it easy to connect, encourage, and grow together.",
+        "name": "David K.",
+        "role": "Youth Mentor",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&q=80",
+        "org": "City Youth",
+        "orgLogo": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Liberal_Placeholder.png",
+        "rating": 5
+      }
+    ]
+  },
+  "services": {
+    "title": "Our Services",
+    "description": "Explore the range of services we offer to empower individuals and communities.",
+    "contactCta": { "label": "Contact Us", "href": "#contact" },
+    "learnMoreCta": { "label": "Learn More", "href": "#learn-more" },
+    "items": [
+      {
+        "key": "counseling",
+        "name": "Counseling",
+        "tagline": "Confidential guidance for life, faith, and family.",
+        "bullets": [
+          "One-on-one or group sessions",
+          "Goal-oriented plans and follow-ups",
+          "In-person and virtual appointments"
+        ],
+        "cta": { "label": "Book a Session", "href": "#book-counseling" },
+        "icon": "Counseling"
+      },
+      {
+        "key": "freelancing",
+        "name": "Freelancing (Web · PC · Mobile)",
+        "tagline": "From idea to launch — we build reliable software.",
+        "bullets": [
+          "Web apps, desktop tools, Android/iOS",
+          "Clean architecture & secure auth",
+          "CI/CD with canary releases & rollbacks"
+        ],
+        "cta": { "label": "Start a Project", "href": "#start-project" },
+        "icon": "Freelancing"
+      },
+      {
+        "key": "graphics",
+        "name": "Graphic Designing",
+        "tagline": "Brand-ready visuals that communicate clearly.",
+        "bullets": [
+          "Logos, banners, posters, social kits",
+          "Print & digital brand systems",
+          "Fast iterations with shared previews"
+        ],
+        "cta": { "label": "Request a Design", "href": "#design-request" },
+        "icon": "Graphics"
+      },
+      {
+        "key": "marketplace",
+        "name": "Marketplace Listings",
+        "tagline": "List your shop & products — we bring the buyers.",
+        "bullets": [
+          "Door-to-door delivery & in-store pickup",
+          "Seller dashboard & inventory basics",
+          "Searchable, shareable product pages"
+        ],
+        "cta": { "label": "List Your Shop", "href": "#list-shop" },
+        "icon": "Marketplace"
+      },
+      {
+        "key": "health",
+        "name": "Health Consultation",
+        "tagline": "Practical, compassionate health advice.",
+        "bullets": [
+          "Wellness checks & lifestyle planning",
+          "Referral network where needed",
+          "Clear next steps after every visit"
+        ],
+        "cta": { "label": "Talk to a Consultant", "href": "#health-consult" },
+        "icon": "Health"
+      },
+      {
+        "key": "education",
+        "name": "Education (Online Courses)",
+        "tagline": "Learn anywhere — structured courses, real outcomes.",
+        "bullets": [
+          "Foundations to advanced topics",
+          "Certificates and progress tracking",
+          "Live sessions & community support"
+        ],
+        "cta": { "label": "Browse Courses", "href": "#courses" },
+        "icon": "Education"
+      },
+      {
+        "key": "uplift",
+        "name": "Uplifting Content",
+        "tagline": "Weekly content to inspire, encourage, and equip.",
+        "bullets": [
+          "Short videos, articles, and podcasts",
+          "Community challenges & reflections",
+          "Shareable moments worth saving"
+        ],
+        "cta": { "label": "Explore Content", "href": "#uplift" },
+        "icon": "Uplift"
+      }
+    ]
+  },
+  "features": {
+    "title": "Features that do the heavy lifting",
+    "subtitle": "Thoughtful defaults, powerful options — ready for real people and real work.",
+    "getStarted": "Get Started",
+    "viewDoc": "View Documentation",
+    "learnMoreCta": "Learn more",
+    "items": [
+      {
+        "key": "secure-auth",
+        "title": "Secure Accounts",
+        "blurb": "Modern authentication, role-based access, and audit trails.",
+        "bullets": ["Email/OTP & social sign-in", "MFA-ready flows", "Activity logs"],
+        "icon": "Shield",
+        "badge": "Security",
+        "category": "platform"
+      },
+      {
+        "key": "fast-performance",
+        "title": "Fast & Reliable",
+        "blurb": "Optimized APIs, caching, and background workers you can trust.",
+        "bullets": ["Global CDN", "Retry & circuit-breakers", "Real-time updates"],
+        "icon": "Zap",
+        "badge": "Performance",
+        "category": "platform"
+      },
+      {
+        "key": "modular-stack",
+        "title": "Modular Stack",
+        "blurb": "Clean architecture that scales from first users to thousands.",
+        "bullets": ["Micro-ready boundaries", "Typed contracts", "CI/CD guardrails"],
+        "icon": "Layers",
+        "category": "platform"
+      },
+      {
+        "key": "community-hubs",
+        "title": "Community Hubs",
+        "blurb": "Spaces for small groups, counseling, and uplifting content.",
+        "bullets": ["Private groups", "Events & reminders", "Content playlists"],
+        "icon": "Users",
+        "badge": "New",
+        "category": "community"
+      },
+      {
+        "key": "multilingual",
+        "title": "Multilingual by Design",
+        "blurb": "Reach people in their language with smart translation.",
+        "bullets": ["Auto-detect & translate", "RTL/LTR support", "Localized UI"],
+        "icon": "Globe",
+        "category": "community"
+      },
+      {
+        "key": "shop-listings",
+        "title": "Shop Listings",
+        "blurb": "Let sellers list products with delivery or pickup options.",
+        "bullets": ["Door-to-door & in-store", "Inventory basics", "Payment-ready"],
+        "icon": "Bag",
+        "category": "commerce"
+      },
+      {
+        "key": "donations",
+        "title": "Giving & Support",
+        "blurb": "Simple ways to fund causes that matter to your community.",
+        "bullets": ["One-time or recurring", "Receipts & reports", "Goal trackers"],
+        "icon": "Heart",
+        "category": "commerce"
+      },
+      {
+        "key": "insights",
+        "title": "Insights & Reports",
+        "blurb": "Know what’s working with friendly dashboards.",
+        "bullets": ["Engagement metrics", "Sales summaries", "Exports & APIs"],
+        "icon": "Chart",
+        "category": "commerce"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Simple, transparent pricing",
+    "subtitle": "Start free. Upgrade when you’re ready — no surprises.",
+    "billingLabels": {
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "billedAnnually": "Billed annually"
+    },
+    "priceLabels": {
+      "free": "Free",
+      "custom": "Custom",
+      "perMonth": "/mo",
+      "perYear": "/yr",
+      "savePercentTemplate": "Save {{pct}}%"
+    },
+    "footer": {
+      "noteTemplate": "Prices are in {{currency}}. Taxes may apply. You can change or cancel anytime.",
+      "contact": { "label": "Contact Us", "href": "#contact" },
+      "getStarted": { "label": "Get Started", "href": "#get-started" }
+    },
+    "plans": [
+      {
+        "id": "free",
+        "name": "Starter",
+        "blurb": "Great for trying things out and small personal projects.",
+        "monthly": 0,
+        "yearly": 0,
+        "features": [
+          "Access to counseling resources",
+          "List up to 10 products in marketplace",
+          "Community & uplifting content",
+          "Basic support (email)"
+        ],
+        "missing": ["Custom branding", "Team seats", "Advanced analytics"],
+        "cta": { "label": "Start for Free", "href": "#get-started" }
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "blurb": "For creators and small teams who need more power.",
+        "monthly": 15,
+        "yearly": 144,
+        "badge": "Most Popular",
+        "highlight": true,
+        "features": [
+          "Everything in Starter",
+          "Priority support",
+          "Marketplace: up to 50 products",
+          "Custom shop domain",
+          "Course enrollments & certificates"
+        ],
+        "missing": ["SSO (SAML/OIDC)", "Dedicated success manager"],
+        "cta": { "label": "Choose Pro", "href": "#choose-pro" }
+      },
+      {
+        "id": "business",
+        "name": "Business",
+        "blurb": "Scale with reliability, security, and deeper insights.",
+        "monthly": 29,
+        "yearly": 276,
+        "features": [
+          "Everything in Pro",
+          "Team seats (5 included)",
+          "Advanced analytics & exports",
+          "API access & webhooks",
+          "Brand kit (graphics & themes)"
+        ],
+        "missing": ["24/7 hotline", "Dedicated infra region"],
+        "cta": { "label": "Get Business", "href": "#get-business" }
+      },
+      {
+        "id": "enterprise",
+        "name": "Enterprise",
+        "blurb": "Security, scale, and support for large organizations.",
+        "monthly": null,
+        "yearly": null,
+        "features": [
+          "SSO (SAML / OIDC)",
+          "Uptime SLA & custom DPA",
+          "Dedicated success manager",
+          "White-label & multi-tenant",
+          "Volume discounts"
+        ],
+        "cta": { "label": "Contact Sales", "href": "#contact-sales" }
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Quick answers about our services, marketplace, courses, and more.",
+    "search": {
+      "placeholder": "Search FAQs...",
+      "ariaLabel": "Search FAQs"
+    },
+    "labels": {
+      "all": "All",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "copyLinkTitle": "Copy link to this answer",
+      "copied": "Copied!",
+      "empty": "No results. Try a different keyword or category."
+    },
+    "categories": [
+      { "key": "general", "label": "General" },
+      { "key": "services", "label": "Services" },
+      { "key": "marketplace", "label": "Marketplace" },
+      { "key": "counseling", "label": "Counseling" },
+      { "key": "health", "label": "Health" },
+      { "key": "education", "label": "Education" },
+      { "key": "billing", "label": "Billing" },
+      { "key": "account", "label": "Account" },
+      { "key": "technical", "label": "Technical" },
+      { "key": "privacy", "label": "Privacy" }
+    ],
+    "items": [
+      {
+        "id": "what-we-offer",
+        "cat": "general",
+        "q": "What services do you provide?",
+        "a": "We offer counseling, freelancing (web, desktop, and mobile app development), graphic designing, a marketplace for shops and products with door-to-door delivery and in-store pickup, health consultation, online education, and uplifting content."
+      },
+      {
+        "id": "how-to-start-project",
+        "cat": "services",
+        "q": "How do I start a freelancing project with you?",
+        "a": "Click “Start a Project”, share your goals, timeline, and budget. We’ll propose scope, milestones, and pricing. Once aligned, we kick off with a short discovery and a clear plan."
+      },
+      {
+        "id": "graphics-process",
+        "cat": "services",
+        "q": "What does your graphic design process look like?",
+        "a": "We begin with a brief and references, then deliver moodboards and initial concepts. You get structured revisions and final assets optimized for print and digital."
+      },
+      {
+        "id": "list-shop",
+        "cat": "marketplace",
+        "q": "How do I list my shop and products?",
+        "a": "Create a seller account, add your shop details, upload products with photos, prices, and stock. Choose delivery and pickup options, then publish. Your items become searchable instantly."
+      },
+      {
+        "id": "delivery-options",
+        "cat": "marketplace",
+        "q": "Do you support delivery and in-store pickup?",
+        "a": "Yes—sellers can offer door-to-door delivery, in-store pickup, or both. Buyers pick their preference at checkout."
+      },
+      {
+        "id": "counseling-sessions",
+        "cat": "counseling",
+        "q": "How do counseling sessions work?",
+        "a": "Sessions can be one-on-one or group, online or in person. We start with a confidential intake, set goals together, and agree on a follow-up plan tailored to your needs."
+      },
+      {
+        "id": "health-scope",
+        "cat": "health",
+        "q": "Is health consultation a medical service?",
+        "a": "We provide practical wellness guidance and referrals when needed. We don’t replace licensed medical care; for emergencies or diagnoses, please consult your local healthcare provider."
+      },
+      {
+        "id": "courses-info",
+        "cat": "education",
+        "q": "Are your courses live or self-paced?",
+        "a": "Both. You’ll find self-paced modules with progress tracking and certificates, plus live sessions for Q&A and hands-on practice when available."
+      },
+      {
+        "id": "pricing-refunds",
+        "cat": "billing",
+        "q": "Do you offer refunds or trials?",
+        "a": "We provide a free Starter plan so you can explore before upgrading. If something goes wrong with a paid plan, contact us and we’ll review refund options case by case."
+      },
+      {
+        "id": "payment-methods",
+        "cat": "billing",
+        "q": "What payment methods do you accept?",
+        "a": "We accept major cards and region-appropriate options where available. For Business and Enterprise, invoicing can be arranged."
+      },
+      {
+        "id": "account-support",
+        "cat": "account",
+        "q": "How do I get support?",
+        "a": "Use the Contact form or email us. Pro receives priority support; Business and Enterprise include extended options per agreement."
+      },
+      {
+        "id": "tech-requirements",
+        "cat": "technical",
+        "q": "What browsers and devices are supported?",
+        "a": "We support modern browsers (Chrome, Edge, Safari, Firefox) on desktop and mobile. For the best experience, keep your browser up to date."
+      },
+      {
+        "id": "data-privacy",
+        "cat": "privacy",
+        "q": "How do you handle my data?",
+        "a": "We use secure-by-default practices, limit data access, and never sell personal data. You can request export or deletion of your data in line with our policy."
+      }
+    ],
+    "footer": {
+      "pre": "Still need help?",
+      "contact": { "label": "Contact us", "href": "#contact" },
+      "post": " — we’ll get back quickly."
+    }
+  }
+}

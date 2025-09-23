@@ -1,0 +1,114 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "About Us",
+    "subtitle": "Faith-rooted vision. Kingdom-minded ventures. Global impact through innovation.",
+    "a11y": { "quickNav": "Quick navigation" },
+    "nav": [
+      { "label": "Mission & Vision", "desc": "Why we exist and where we’re going", "href": "/about/mission-vision" },
+      { "label": "Leadership & Governance", "desc": "Executive team and oversight", "href": "/about/leadership" },
+      { "label": "Organizational Structure", "desc": "How CC & ventures fit together", "href": "/about/structure" },
+      { "label": "Culture & Values", "desc": "Faith, excellence, integrity, compassion", "href": "/about/culture" },
+      { "label": "Careers", "desc": "Join the mission", "href": "/careers" },
+      { "label": "Contact", "desc": "Get in touch", "href": "/contact" }
+    ]
+  },
+  "missionVision": {
+    "title": "Mission & Vision",
+    "subtitle": "Grounded in Christ. Clear direction. Ventures that serve both people and Kingdom.",
+    "mission": {
+      "title": "Our Mission",
+      "text": "To help individuals discover and fulfill their God-given purpose, working in partnership with the Holy Spirit to unlock their potential for the glory of God and the betterment of society. We do this through faith-driven innovation across social, educational, economic, and healthcare spheres.",
+      "bullets": [
+        "Guide people back to God’s original design through truth, empowerment, and practical opportunity",
+        "Build a Christian digital community through Kingdom Impact Social (KIS)",
+        "Transform education and close skills gaps via Kingdom Impact Education (KIE)",
+        "Drive financial inclusion and commerce with Kingdom Impact Market & Pay (KIM/KIP)",
+        "Provide holistic, compassionate healthcare through Kingdom Impact Health (KIH)"
+      ]
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "A future where people worldwide live out their divine purpose in every area of life, empowered by Christ and kingdom-minded ventures. We envision a global Christian ecosystem that connects socially, learns and innovates through education, transacts with integrity in its own marketplace, and cares for health and wholeness while upholding the teachings of Jesus.",
+      "kpis": [
+        { "value": "50,000+", "label": "Target Users by Year 2 (KIS)" },
+        { "value": "500,000 XAF", "label": "Affordable Annual Tuition (KIE)" },
+        { "value": "456M XAF", "label": "10-Year Growth Investment Plan" },
+        { "value": "4 Phases", "label": "Roadmap: Social → Education → Market → Health" }
+      ]
+    }
+  },
+  "leadership": {
+    "title": "Leadership & Governance",
+    "intro": "Our leadership combines spiritual oversight, business excellence, and technical innovation. Governance ensures accountability, transparency, and alignment with biblical values.",
+    "leaders": [
+      { "name": "General Overseer", "title": "Founder & Visionary", "bio": "Provides spiritual vision, strategic leadership, and ensures alignment with God’s purpose." },
+      { "name": "Chief Executive Officer", "title": "CEO", "bio": "Translates vision into operational strategy and drives performance across ventures." },
+      { "name": "Chief Financial Officer", "title": "CFO", "bio": "Manages financial planning, accountability, reinvestment, and donor/investor relations." },
+      { "name": "Chief Technology Officer", "title": "CTO", "bio": "Leads development of digital platforms (KIS, KIP, education systems) and leverages AI." },
+      { "name": "Chief Marketing Officer", "title": "CMO", "bio": "Oversees branding, outreach, and user adoption from local communities to global Christians." },
+      { "name": "Chief Communications Officer", "title": "CCO", "bio": "Cultivates community, manages public relations, and ensures consistent faith-based messaging." },
+      { "name": "Chief Projects Officer", "title": "CPO", "bio": "Coordinates phased implementation, inter-project synergy, and delivery within budget." }
+    ],
+    "oversight": {
+      "title": "Oversight",
+      "text": "Shekinah Global anchors CC’s spiritual authenticity through prayer, outreach, and discipleship. Boards of advisors will be added for education and healthcare institutions to ensure compliance and quality, while financial monitoring and spiritual councils safeguard transparency."
+    }
+  },
+  "structure": {
+    "title": "Organizational Structure",
+    "intro": "CC operates as a hybrid of profit and non-profit, registered in Cameroon with global reach. It unites Kingdom Impact Venture (business arm) and Shekinah Global (ministry arm) under one mission.",
+    "a11y": {
+      "map": "Organization map",
+      "interfaces": "Interfaces and contracts"
+    },
+    "core": {
+      "title": "Core Company",
+      "items": ["Christian Community (CC)", "Shekinah Global Ministry", "Kingdom Impact Venture (KIV)", "Governance & Finance", "Operations & Outreach"]
+    },
+    "ventures": {
+      "title": "Ventures",
+      "items": [
+        "KIS: Faith-based social platform (launch Year 1, target 50,000 users by Year 2)",
+        "KIE: Higher Institute, schools, teacher training, e-learning (start Year 4)",
+        "KIM/KIP: Marketplace & digital payments, potential microfinance (Year 7+)",
+        "KIH: Healthcare & Lord’s Healing Center (Years 9–10)"
+      ]
+    },
+    "principlesNote": "Phased growth ensures sustainability: each venture funds the next. Intellectual property (software, curriculum, brands) is retained. Global scalability is supported through multilingual platforms and international outreach."
+  },
+  "values": {
+    "title": "Culture & Values",
+    "items": [
+      { "key": "Faith", "desc": "Grounded in Christ, expressed through prayer networks, devotions, and humility in leadership." },
+      { "key": "Excellence", "desc": "We pursue high standards in technology, education, commerce, and healthcare with discipline and skill." },
+      { "key": "Integrity", "desc": "We uphold transparency, financial accountability, and biblical stewardship." },
+      { "key": "Compassion", "desc": "We serve with empathy through ministry, teaching, community service, and holistic healthcare." },
+      { "key": "Purpose", "desc": "We believe every person has a God-given design and work to help them live it out." },
+      { "key": "Community", "desc": "We build networks of belonging, from digital platforms to local churches and schools." }
+    ],
+    "footerNote": "Shekinah Global reinforces culture with discipleship, prayer, and healing ministry, while KIV channels excellence in execution. Together, CC is both a workplace and a faith community in action."
+  },
+  "careers": {
+    "title": "Our Team",
+    "lead": "The people behind the mission — blending faith, leadership, technical expertise, and compassion.",
+    "a11y": { "teamList": "Team members" },
+    "team": [
+      { "name": "General Overseer", "role": "Founder & Spiritual Leader", "img": "https://i.pravatar.cc/240?img=12" },
+      { "name": "Chief Executive Officer", "role": "Operational Leadership", "img": "https://i.pravatar.cc/240?img=15" },
+      { "name": "Chief Technology Officer", "role": "Digital Innovation", "img": "https://i.pravatar.cc/240?img=49" },
+      { "name": "Chief Financial Officer", "role": "Financial Stewardship", "img": "https://i.pravatar.cc/240?img=32" },
+      { "name": "Chief Marketing Officer", "role": "Global Outreach", "img": "https://i.pravatar.cc/240?img=8" },
+      { "name": "Chief Projects Officer", "role": "Project Execution", "img": "https://i.pravatar.cc/240?img=23" }
+    ],
+    "cta": { "label": "See open roles", "href": "/careers" }
+  },
+  "contact": {
+    "title": "Get in touch",
+    "text": "We welcome partnerships, donors, students, churches, and global collaborators who share our mission. Reach out to join us in transforming lives through faith and innovation.",
+    "links": [
+      { "label": "Contact form", "href": "/contact" },
+      { "label": "info@cc-kiv-shekinah.org", "href": "mailto:info@cc-kiv-shekinah.org" }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "meta": { "version": 1 },
+  "hero": {
+    "title": "Media",
+    "a11y": { "quickNav": "Jump to media sections" }
+  },
+  "highlights": [
+    { "value": "150+", "label": "Articles" },
+    { "value": "40+", "label": "Podcasts & Talks" },
+    { "value": "15", "label": "Countries" }
+  ],
+  "releases": [
+    {
+      "title": "Announcing CC Platform v2",
+      "date": "2025-09-10",
+      "summary": "New observability core, faster deploys, stronger defaults.",
+      "href": "/media/press/cc-platform-v2"
+    },
+    {
+      "title": "Partnership with HealthOps",
+      "date": "2025-08-12",
+      "summary": "Joint initiative to improve reliability of clinical systems.",
+      "href": "/media/press/healthops-partnership"
+    }
+  ],
+  "coverage": [
+    {
+      "outlet": "TechRadar",
+      "title": "Clean architecture at startup speed",
+      "date": "2025-09-05",
+      "href": "https://example.com/techradar/clean-architecture"
+    },
+    {
+      "outlet": "The Register",
+      "title": "Small, safe releases in the wild",
+      "date": "2025-08-20",
+      "href": "https://example.com/theregister/safe-releases"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Behind the scenes: v2 launch",
+      "length": "9:42",
+      "platform": "Video",
+      "href": "https://example.com/videos/v2-launch"
+    },
+    {
+      "title": "Observability deep dive",
+      "length": "21:10",
+      "platform": "Video",
+      "href": "https://example.com/videos/obs-deep-dive"
+    }
+  ],
+  "podcasts": [
+    {
+      "title": "Shipping reliably, week after week",
+      "length": "34:15",
+      "href": "https://example.com/podcasts/reliability"
+    },
+    {
+      "title": "Designing for clarity under pressure",
+      "length": "28:04",
+      "href": "https://example.com/podcasts/clarity"
+    }
+  ],
+  "pressKit": {
+    "assets": [
+      { "label": "Logo (SVG)", "size": "24KB", "href": "/media/press-kit/logo.svg" },
+      { "label": "Logo (PNG)", "size": "120KB", "href": "/media/press-kit/logo.png" },
+      { "label": "App screenshots (PNG)", "size": "4.2MB", "href": "/media/press-kit/screenshots.zip" },
+      { "label": "Founder headshots (JPG)", "size": "3.1MB", "href": "/media/press-kit/headshots.zip" }
+    ]
+  },
+  "logos": {
+    "items": [
+      {
+        "label": "Primary (light bg)",
+        "variant": "light",
+        "href": "/media/brand/primary-light.svg",
+        "preview": "/media/brand/prev-primary-light.png"
+      },
+      {
+        "label": "Primary (dark bg)",
+        "variant": "dark",
+        "href": "/media/brand/primary-dark.svg",
+        "preview": "/media/brand/prev-primary-dark.png"
+      },
+      {
+        "label": "Monochrome",
+        "variant": "mono",
+        "href": "/media/brand/mono.svg",
+        "preview": "/media/brand/prev-mono.png"
+      }
+    ]
+  },
+  "contacts": {
+    "pressEmail": "press@example.com",
+    "pressFormHref": "/media/inquiry"
+  },
+  "subscribe": {
+    "placeholder": "you@press.com",
+    "ctaLabel": "Join press list"
+  }
+}
